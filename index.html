@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>育兒精算師｜母嬰好價情報與防買貴診斷</title>
+  <meta name="description" content="每日幫爸媽盯盤 90 天真實成交價，接近或達近期低點才通知。內建 15 款以上母嬰消耗品紅綠燈防買貴診斷器，一秒算清有沒有買貴。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-logo">
+        <span class="brand-mark" aria-hidden="true">精</span>
+        <span>育兒精算師</span>
+      </a>
+      <nav class="header-nav" aria-label="主導覽">
+        <a href="#deals">近期戰績</a>
+        <a href="#diagnostic">防買貴診斷</a>
+        <a href="#articles">深度評測</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="announcement-bar" class="announcement-bar" hidden></div>
+
+  <main id="top">
+    <!-- 1. 首屏門面 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">母嬰剛需消耗品｜90 天價格實測盯盤</p>
+        <h1 id="hero-title">不看假促銷標語，<br>接近近期低點才出手。</h1>
+        <p class="hero-sub">每天幫爸媽把關尿布、濕紙巾與成長奶粉的真實單價，只挑接近或達近期低點的好價通知。</p>
+        <div class="hero-actions" id="hero-cta-wrap">
+          <a id="hero-openchat-btn" href="#join-community" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            免費加入即時好價群
+          </a>
+          <a href="#diagnostic" class="btn btn-secondary">
+            先測目前賣場價
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 近期 3～7 天超級破盤戰績牆 -->
+    <section id="deals" class="section" aria-labelledby="deals-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="deals-title" class="section-title">近期精選好價戰績</h2>
+            <p class="section-desc">對照過去 90 天平常售價，只留下真正划算的入手紀錄。</p>
+          </div>
+          <span id="deals-updated" class="meta-updated tabular-nums">更新中...</span>
+        </div>
+        <div id="deals-track" class="deals-track" aria-live="polite">
+          <!-- 由 app.js 載入 data.json 渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 精選品紅綠燈防買貴診斷器（不秀 %） -->
+    <section id="diagnostic" class="section section-alt" aria-labelledby="diag-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="diag-title" class="section-title">紅綠燈防買貴診斷器</h2>
+            <p class="section-desc">輸入賣場看到的價格與入數，立刻對照 90 天真實行情判斷值不值得買。</p>
+          </div>
+        </div>
+
+        <div class="diag-card">
+          <div id="cat-tabs" class="cat-tabs" role="tablist" aria-label="商品分類篩選">
+            <button type="button" class="cat-tab active" data-cat="全部" role="tab" aria-selected="true">全部</button>
+          </div>
+
+          <div class="diag-grid">
+            <form id="diag-form" novalidate>
+              <div class="form-group">
+                <label for="diag-item">選擇常買品項</label>
+                <select id="diag-item" class="form-control"></select>
+              </div>
+
+              <div class="row-2col" style="margin-top: 14px;">
+                <div class="form-group">
+                  <label for="diag-price">賣場標價（元）</label>
+                  <input id="diag-price" type="number" inputmode="decimal" min="1" step="1" class="form-control tabular-nums" placeholder="例如：1188">
+                </div>
+                <div class="form-group">
+                  <label for="diag-qty">總數（<span id="diag-unit-label">片</span>）</label>
+                  <input id="diag-qty" type="number" inputmode="decimal" min="0.1" step="any" class="form-control tabular-nums" placeholder="例如：180">
+                </div>
+              </div>
+
+              <details class="coupon-details" style="margin-top: 14px;">
+                <summary>
+                  <span>＋ 我有折價券 / 點數折抵（選填）</span>
+                  <span class="field-hint">點擊展開</span>
+                </summary>
+                <div class="form-group">
+                  <label for="diag-coupon">可再折抵金額（元）</label>
+                  <input id="diag-coupon" type="number" inputmode="decimal" min="0" step="1" class="form-control tabular-nums" placeholder="例如：100（沒有可留空）">
+                  <span class="field-hint">會先從賣場標價扣除後，再幫您算真實單位價。</span>
+                </div>
+              </details>
+            </form>
+
+            <div id="diag-result" class="diag-result is-idle" aria-live="polite">
+              <div class="result-badge" id="result-badge">等待輸入價格</div>
+              <p class="result-math tabular-nums" id="result-math">選擇品項並輸入賣場標價，即可顯示單價與燈號建議。</p>
+              <p class="result-note" id="result-note">小提醒：部分賣場需先領券才享優惠，建議以結帳頁最終金額試算。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 方格子深度評測 -->
+    <section id="articles" class="section" aria-labelledby="articles-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="articles-title" class="section-title">深度選品與避坑評測</h2>
+            <p class="section-desc">推車、汽座、奶粉與尿布的實測拆解，幫爸媽省下買錯的冤枉錢。</p>
+          </div>
+          <a id="vocus-home-link" href="#articles" class="btn btn-outline-green" target="_blank" rel="noopener noreferrer">
+            前往方格子專欄
+          </a>
+        </div>
+        <div id="articles-grid" class="articles-grid">
+          <!-- 由 app.js 載入 data.json 渲染 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. 合規頁尾 -->
+  <footer class="site-footer" id="join-community">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">育兒精算師｜母嬰好價情報</h3>
+          <p style="margin: 0;">專注 0~3 歲剛需消耗品與大件育兒裝備的理性比價與避坑紀錄。</p>
+          <div class="footer-links">
+            <a id="footer-openchat-link" href="#join-community" target="_blank" rel="noopener noreferrer">LINE 即時好價群</a>
+            <a id="footer-lineoa-link" href="#line-oa" target="_blank" rel="noopener noreferrer">LINE 官方帳號</a>
+            <a id="footer-vocus-link" href="#articles" target="_blank" rel="noopener noreferrer">方格子深度評測</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-title">情報原則</h3>
+          <p style="margin: 0;">只篩選官方旗艦館與授權直營通路，對照 90 天歷史售價，有接近近期低點的好價才發通知。</p>
+        </div>
+      </div>
+      <div class="footer-compliance">
+        <p style="margin: 0 0 6px;">
+          <strong>分潤與價格揭露：</strong>本站部分導購連結含有聯盟行銷分潤追蹤，您透過連結下單不會額外增加任何費用。電商價格、折價券與庫存隨時變動，實際結帳金額以賣場頁面顯示為準。
+        </p>
+        <p style="margin: 0;">
+          <strong>法規遵循聲明：</strong>依衛生福利部食品藥物管理署相關規範，本站不推廣、亦不導購一歲以下嬰兒配方食品；所有奶粉相關資訊僅涵蓋一歲以上成長配方。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile UX #2: 滑過首屏後顯示底部浮動入群條 -->
+  <div id="floating-bar" class="floating-bar" aria-hidden="true">
+    <div class="floating-inner">
+      <div class="floating-text">
+        不錯過下一次近期低點
+        <span class="floating-sub">每日精選通知・免費加入</span>
+      </div>
+      <a id="floating-openchat-btn" href="#join-community" class="btn btn-primary floating-btn" target="_blank" rel="noopener noreferrer">
+        立即入群
+      </a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+:root {
+  --bg-base: #FAF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1EFE8;
+  --brand-green: #344E41;
+  --brand-green-dark: #263B31;
+  --brand-green-soft: #E9EFEA;
+  --brand-orange: #D96B43;
+  --brand-orange-hover: #C25A34;
+  --brand-orange-soft: #FDF2EE;
+  --text-main: #1F2923;
+  --text-muted: #5A665F;
+  --border-subtle: #E2DFD5;
+  --status-green: #2B6E44;
+  --status-green-bg: #EBF5EE;
+  --status-yellow: #9A6700;
+  --status-yellow-bg: #FFF8E6;
+  --status-red: #B43C2E;
+  --status-red-bg: #FDECEB;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 8px rgba(31, 41, 35, 0.05);
+  --shadow-md: 0 8px 24px rgba(31, 41, 35, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 76px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+  background-color: rgba(250, 249, 245, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--brand-green);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background-color: var(--brand-green);
+  color: var(--bg-base);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.header-nav {
+  display: none;
+  gap: 24px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.header-nav a:hover {
+  color: var(--brand-green);
+}
+
+/* Announcement Banner */
+.announcement-bar {
+  background-color: var(--brand-green-soft);
+  color: var(--brand-green-dark);
+  font-size: 0.88rem;
+  padding: 8px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.announcement-bar[hidden] {
+  display: none;
+}
+
+/* Hero Section (Mobile UX #1: tight 2-line H1 + visible CTA) */
+.hero {
+  background-color: var(--brand-green);
+  color: var(--bg-base);
+  padding: 36px 0 40px;
+}
+
+.hero-inner {
+  max-width: 720px;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: rgba(250, 249, 245, 0.78);
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.55rem, 4.5vw, 2.35rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.hero-sub {
+  margin: 0 0 22px;
+  font-size: 0.98rem;
+  color: rgba(250, 249, 245, 0.88);
+  max-width: 560px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--brand-orange);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-orange-hover);
+}
+
+.btn-secondary {
+  background-color: rgba(250, 249, 245, 0.14);
+  color: var(--bg-base);
+  border: 1px solid rgba(250, 249, 245, 0.3);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(250, 249, 245, 0.22);
+}
+
+.btn-outline-green {
+  background-color: transparent;
+  color: var(--brand-green);
+  border: 1.5px solid var(--brand-green);
+}
+
+.btn-outline-green:hover {
+  background-color: var(--brand-green-soft);
+}
+
+/* Section Common */
+.section {
+  padding: 44px 0;
+}
+
+.section-alt {
+  background-color: var(--bg-muted);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  color: var(--brand-green);
+  letter-spacing: -0.01em;
+}
+
+.section-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.meta-updated {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Deals Wall (Mobile UX #4: horizontal swipe on mobile, grid on desktop) */
+.deals-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+
+.deal-card {
+  flex: 0 0 80%;
+  max-width: 300px;
+  scroll-snap-align: start;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.deal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.deal-cat {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand-green);
+  background-color: var(--brand-green-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.deal-save {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-orange);
+  background-color: var(--brand-orange-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.deal-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.deal-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.deal-captured {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brand-orange);
+}
+
+.deal-unit {
+  font-size: 0.82rem;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.deal-median {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.deal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: 8px;
+}
+
+/* Diagnostic Tool */
+.diag-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.cat-tab {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-base);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-tab.active {
+  background-color: var(--brand-green);
+  color: #FFFFFF;
+  border-color: var(--brand-green);
+}
+
+.diag-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.98rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-surface);
+  transition: border-color 0.15s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--brand-green);
+}
+
+.row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Mobile UX #3: Collapsible coupon field with prefill hint */
+.coupon-details {
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  background-color: var(--bg-base);
+}
+
+.coupon-details summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-green);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.coupon-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.coupon-details[open] summary {
+  margin-bottom: 10px;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Diagnostic Result */
+.diag-result {
+  margin-top: 20px;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.diag-result.is-idle {
+  background-color: var(--bg-base);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.diag-result.is-green {
+  background-color: var(--status-green-bg);
+  border-color: rgba(43, 110, 68, 0.28);
+}
+
+.diag-result.is-yellow {
+  background-color: var(--status-yellow-bg);
+  border-color: rgba(154, 103, 0, 0.28);
+}
+
+.diag-result.is-red {
+  background-color: var(--status-red-bg);
+  border-color: rgba(180, 60, 46, 0.28);
+}
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.is-green .result-badge { color: var(--status-green); }
+.is-yellow .result-badge { color: var(--status-yellow); }
+.is-red .result-badge { color: var(--status-red); }
+
+.result-math {
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+  color: var(--text-main);
+}
+
+.result-note {
+  font-size: 0.85rem;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Articles */
+.articles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.article-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.article-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand-green);
+}
+
+.article-title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.article-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.article-cta {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand-orange);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--brand-green-dark);
+  color: rgba(250, 249, 245, 0.84);
+  padding: 36px 0 40px;
+  font-size: 0.84rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.footer-title {
+  color: #FFFFFF;
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.footer-links a {
+  color: #FAF9F5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-compliance {
+  border-top: 1px solid rgba(250, 249, 245, 0.16);
+  margin-top: 24px;
+  padding-top: 18px;
+  line-height: 1.7;
+  color: rgba(250, 249, 245, 0.74);
+}
+
+/* Mobile UX #2: Floating Bottom Bar after scrolling past hero */
+.floating-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -4px 16px rgba(31, 41, 35, 0.1);
+  padding: 10px 16px;
+  z-index: 50;
+  transform: translateY(110%);
+  transition: transform 0.24s ease;
+}
+
+.floating-bar.is-visible {
+  transform: translateY(0);
+}
+
+.floating-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.floating-text {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand-green);
+}
+
+.floating-sub {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.floating-btn {
+  padding: 9px 16px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .header-nav {
+    display: flex;
+  }
+
+  .deals-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .deal-card {
+    flex: unset;
+    max-width: none;
+  }
+
+  .diag-card {
+    padding: 28px 30px;
+  }
+
+  .diag-grid {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+
+  .diag-result {
+    margin-top: 0;
+  }
+
+  .articles-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
