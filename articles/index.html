@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>深度選品與避坑評測｜育兒精算師</title>
+  <meta name="description" content="推車、汽座、成長奶粉與紙尿褲的實測拆解與 90 天行情分析，幫爸媽省下買錯的冤枉錢。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">精</span>
+        <span>育兒精算師</span>
+      </a>
+      <nav class="header-nav" aria-label="主導覽">
+        <a href="../index.html#deals">近期戰績</a>
+        <a href="../index.html#diagnostic">防買貴診斷</a>
+        <a href="./" aria-current="page">深度評測</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 32px 0 36px;">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">選品評測資料庫｜實測與數據拆解</p>
+        <h1>少踩一個坑，就是省下好幾千。</h1>
+        <p class="hero-sub">整理 0~3 歲母嬰剛需與大件裝備的真實規格比較，看完可直接用診斷器測賣場價。</p>
+        <div class="hero-actions">
+          <a id="articles-openchat-btn" href="../index.html#join-community" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            免費加入即時好價群
+          </a>
+          <a href="../index.html#diagnostic" class="btn btn-secondary">
+            回防買貴診斷器
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">全部評測文章</h2>
+            <p class="section-desc">每篇文章皆依實際規格與 90 天行情撰寫，不接無實測根據的業配。</p>
+          </div>
+          <span id="articles-count" class="meta-updated tabular-nums"></span>
+        </div>
+        <div id="articles-list" class="articles-grid">
+          <!-- 由頁面腳本載入 ../data.json 渲染 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compliance" style="border-top: none; margin-top: 0; padding-top: 0;">
+        <p style="margin: 0 0 6px;">
+          <strong>分潤與價格揭露：</strong>本站部分導購連結含有聯盟行銷分潤追蹤，您透過連結下單不會額外增加任何費用。電商價格、折價券與庫存隨時變動，實際結帳金額以賣場頁面顯示為準。
+        </p>
+        <p style="margin: 0;">
+          <strong>法規遵循聲明：</strong>依衛生福利部食品藥物管理署相關規範，本站不推廣、亦不導購一歲以下嬰兒配方食品；所有奶粉相關資訊僅涵蓋一歲以上成長配方。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('../data.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const openchatBtn = document.getElementById('articles-openchat-btn');
+        if (openchatBtn && data.links && data.links.openchat) {
+          openchatBtn.href = data.links.openchat;
+        }
+
+        const list = document.getElementById('articles-list');
+        const count = document.getElementById('articles-count');
+        const articles = Array.isArray(data.articles) ? data.articles : [];
+        if (count) count.textContent = `共 ${articles.length} 篇評測`;
+        if (!list) return;
+
+        list.innerHTML = '';
+        articles.forEach((art) => {
+          const a = document.createElement('a');
+          a.className = 'article-card';
+          a.href = art.url && !art.url.startsWith('#') ? art.url : '#';
+          if (art.url && !art.url.startsWith('#') && !art.url.startsWith('./') && !art.url.startsWith('/')) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          a.innerHTML = `
+            <div>
+              <span class="article-tag">${art.tag || '選品評測'}</span>
+              <h3 class="article-title">${art.title}</h3>
+              <p class="article-desc">${art.desc || ''}</p>
+            </div>
+            <span class="article-cta">閱讀完整評測 →</span>
+          `;
+          list.appendChild(a);
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>
