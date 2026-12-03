@@ -42,22 +42,166 @@
     }
   ],
   "diagnostic_items": [
-    { "id": "pampers-jp-tape-m", "category": "紙尿褲", "name": "幫寶適 日本境內版 一級幫黏貼 M", "unit_label": "片", "default_qty": 180, "median_unit_price": 8.40, "low_unit_price": 6.60, "placeholder_price": 1188 },
-    { "id": "pampers-jp-tape-l", "category": "紙尿褲", "name": "幫寶適 日本境內版 一級幫黏貼 L", "unit_label": "片", "default_qty": 156, "median_unit_price": 9.60, "low_unit_price": 7.50, "placeholder_price": 1170 },
-    { "id": "pampers-jp-pants-l", "category": "紙尿褲", "name": "幫寶適 日本境內版 一級幫拉拉褲 L", "unit_label": "片", "default_qty": 132, "median_unit_price": 10.20, "low_unit_price": 8.10, "placeholder_price": 1069 },
-    { "id": "pampers-jp-pants-xl", "category": "紙尿褲", "name": "幫寶適 日本境內版 一級幫拉拉褲 XL", "unit_label": "片", "default_qty": 114, "median_unit_price": 11.80, "low_unit_price": 9.40, "placeholder_price": 1072 },
-    { "id": "mamypoko-org-tape-m", "category": "紙尿褲", "name": "滿意寶寶 極上呵護 黏貼型 M", "unit_label": "片", "default_qty": 156, "median_unit_price": 8.20, "low_unit_price": 6.40, "placeholder_price": 998 },
-    { "id": "mamypoko-org-pants-l", "category": "紙尿褲", "name": "滿意寶寶 極上呵護 輕巧褲 L", "unit_label": "片", "default_qty": 132, "median_unit_price": 9.80, "low_unit_price": 7.60, "placeholder_price": 1003 },
-    { "id": "mamypoko-org-pants-xl", "category": "紙尿褲", "name": "滿意寶寶 極上呵護 輕巧褲 XL", "unit_label": "片", "default_qty": 114, "median_unit_price": 11.20, "low_unit_price": 8.80, "placeholder_price": 1003 },
-    { "id": "merries-jp-tape-m", "category": "紙尿褲", "name": "妙而舒 頂柔舒護 黏貼型 M", "unit_label": "片", "default_qty": 168, "median_unit_price": 7.90, "low_unit_price": 6.10, "placeholder_price": 1025 },
-    { "id": "merries-jp-pants-l", "category": "紙尿褲", "name": "妙而舒 頂柔舒護 妙兒褲 L", "unit_label": "片", "default_qty": 132, "median_unit_price": 9.50, "low_unit_price": 7.40, "placeholder_price": 977 },
-    { "id": "goon-pants-l", "category": "紙尿褲", "name": "大王 敏感肌 輕薄舒爽拉拉褲 L", "unit_label": "片", "default_qty": 132, "median_unit_price": 8.80, "low_unit_price": 6.80, "placeholder_price": 898 },
-    { "id": "baan-wipes-80", "category": "濕紙巾", "name": "貝恩 嬰兒保養柔濕巾 80抽", "unit_label": "10抽", "default_qty": 192, "median_unit_price": 4.90, "low_unit_price": 3.70, "placeholder_price": 710 },
-    { "id": "nac-wipes-80", "category": "濕紙巾", "name": "Nac Nac 嬰兒純水濕紙巾 80抽", "unit_label": "10抽", "default_qty": 192, "median_unit_price": 4.60, "low_unit_price": 3.50, "placeholder_price": 672 },
-    { "id": "enfamil-3", "category": "成長奶粉", "name": "美強生 優兒 A+ 3號 850g", "unit_label": "100g", "default_qty": 8.5, "median_unit_price": 89.0, "low_unit_price": 76.0, "placeholder_price": 646 },
-    { "id": "aptamil-3", "category": "成長奶粉", "name": "愛他美 守敏 3號 800g", "unit_label": "100g", "default_qty": 8.0, "median_unit_price": 115.0, "low_unit_price": 98.0, "placeholder_price": 784 },
-    { "id": "mustela-cream", "category": "洗沐保養", "name": "慕之恬廊 衛蓓欣維他命護膚膏 100ml", "unit_label": "10ml", "default_qty": 10, "median_unit_price": 32.0, "low_unit_price": 24.0, "placeholder_price": 240 },
-    { "id": "mustela-wash", "category": "洗沐保養", "name": "慕之恬廊 多慕雙潔露 500ml", "unit_label": "100ml", "default_qty": 5, "median_unit_price": 78.0, "low_unit_price": 62.0, "placeholder_price": 310 }
+    {
+      "id": "pampers-jp-tape-m",
+      "category": "紙尿褲",
+      "name": "幫寶適 日本境內版 一級幫黏貼 M",
+      "unit_label": "片",
+      "default_qty": 180,
+      "median_unit_price": 8.4,
+      "low_unit_price": 6.6,
+      "placeholder_price": 1188
+    },
+    {
+      "id": "pampers-jp-tape-l",
+      "category": "紙尿褲",
+      "name": "幫寶適 日本境內版 一級幫黏貼 L",
+      "unit_label": "片",
+      "default_qty": 156,
+      "median_unit_price": 9.6,
+      "low_unit_price": 7.5,
+      "placeholder_price": 1170
+    },
+    {
+      "id": "pampers-jp-pants-l",
+      "category": "紙尿褲",
+      "name": "幫寶適 日本境內版 一級幫拉拉褲 L",
+      "unit_label": "片",
+      "default_qty": 132,
+      "median_unit_price": 10.2,
+      "low_unit_price": 8.1,
+      "placeholder_price": 1069
+    },
+    {
+      "id": "pampers-jp-pants-xl",
+      "category": "紙尿褲",
+      "name": "幫寶適 日本境內版 一級幫拉拉褲 XL",
+      "unit_label": "片",
+      "default_qty": 114,
+      "median_unit_price": 11.8,
+      "low_unit_price": 9.4,
+      "placeholder_price": 1072
+    },
+    {
+      "id": "mamypoko-org-tape-m",
+      "category": "紙尿褲",
+      "name": "滿意寶寶 極上呵護 黏貼型 M",
+      "unit_label": "片",
+      "default_qty": 156,
+      "median_unit_price": 8.2,
+      "low_unit_price": 6.4,
+      "placeholder_price": 998
+    },
+    {
+      "id": "mamypoko-org-pants-l",
+      "category": "紙尿褲",
+      "name": "滿意寶寶 極上呵護 輕巧褲 L",
+      "unit_label": "片",
+      "default_qty": 132,
+      "median_unit_price": 9.8,
+      "low_unit_price": 7.6,
+      "placeholder_price": 1003
+    },
+    {
+      "id": "mamypoko-org-pants-xl",
+      "category": "紙尿褲",
+      "name": "滿意寶寶 極上呵護 輕巧褲 XL",
+      "unit_label": "片",
+      "default_qty": 114,
+      "median_unit_price": 11.2,
+      "low_unit_price": 8.8,
+      "placeholder_price": 1003
+    },
+    {
+      "id": "merries-jp-tape-m",
+      "category": "紙尿褲",
+      "name": "妙而舒 頂柔舒護 黏貼型 M",
+      "unit_label": "片",
+      "default_qty": 168,
+      "median_unit_price": 7.9,
+      "low_unit_price": 6.1,
+      "placeholder_price": 1025
+    },
+    {
+      "id": "merries-jp-pants-l",
+      "category": "紙尿褲",
+      "name": "妙而舒 頂柔舒護 妙兒褲 L",
+      "unit_label": "片",
+      "default_qty": 132,
+      "median_unit_price": 9.5,
+      "low_unit_price": 7.4,
+      "placeholder_price": 977
+    },
+    {
+      "id": "goon-pants-l",
+      "category": "紙尿褲",
+      "name": "大王 敏感肌 輕薄舒爽拉拉褲 L",
+      "unit_label": "片",
+      "default_qty": 132,
+      "median_unit_price": 8.8,
+      "low_unit_price": 6.8,
+      "placeholder_price": 898
+    },
+    {
+      "id": "baan-wipes-80",
+      "category": "濕紙巾",
+      "name": "貝恩 嬰兒保養柔濕巾 80抽",
+      "unit_label": "10抽",
+      "default_qty": 192,
+      "median_unit_price": 4.9,
+      "low_unit_price": 3.7,
+      "placeholder_price": 710
+    },
+    {
+      "id": "nac-wipes-80",
+      "category": "濕紙巾",
+      "name": "Nac Nac 嬰兒純水濕紙巾 80抽",
+      "unit_label": "10抽",
+      "default_qty": 192,
+      "median_unit_price": 4.6,
+      "low_unit_price": 3.5,
+      "placeholder_price": 672
+    },
+    {
+      "id": "enfamil-3",
+      "category": "成長奶粉",
+      "name": "美強生 優兒 A+ 3號 850g",
+      "unit_label": "100g",
+      "default_qty": 8.5,
+      "median_unit_price": 89.0,
+      "low_unit_price": 76.0,
+      "placeholder_price": 646
+    },
+    {
+      "id": "aptamil-3",
+      "category": "成長奶粉",
+      "name": "愛他美 守敏 3號 800g",
+      "unit_label": "100g",
+      "default_qty": 8.0,
+      "median_unit_price": 115.0,
+      "low_unit_price": 98.0,
+      "placeholder_price": 784
+    },
+    {
+      "id": "mustela-cream",
+      "category": "洗沐保養",
+      "name": "慕之恬廊 衛蓓欣維他命護膚膏 100ml",
+      "unit_label": "10ml",
+      "default_qty": 10,
+      "median_unit_price": 32.0,
+      "low_unit_price": 24.0,
+      "placeholder_price": 240
+    },
+    {
+      "id": "mustela-wash",
+      "category": "洗沐保養",
+      "name": "慕之恬廊 多慕雙潔露 500ml",
+      "unit_label": "100ml",
+      "default_qty": 5,
+      "median_unit_price": 78.0,
+      "low_unit_price": 62.0,
+      "placeholder_price": 310
+    }
   ],
   "articles": [
     {
