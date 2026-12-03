@@ -820,13 +820,24 @@ body {
   padding: 12px 14px;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid #D5D1C5;
+  border-right: 1px solid #D5D1C5;
+}
+
+.article-table th:last-child,
+.article-table td:last-child {
+  border-right: none;
 }
 
 .article-table thead th {
   background: var(--brand-green);
   color: #FFFFFF;
   font-weight: 700;
+  border-right-color: rgba(255, 255, 255, 0.22);
+}
+
+.article-table thead th:last-child {
+  border-right-color: transparent;
 }
 
 .article-table tbody tr:nth-child(even) {
