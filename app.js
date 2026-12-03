@@ -5,6 +5,7 @@
     data: null,
     activeCategory: '全部',
     selectedItem: null,
+    lastResultText: '',
   };
 
   function formatNumber(num, decimals) {
@@ -15,15 +16,38 @@
     });
   }
 
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params || {});
+    }
+  }
+
+  function initGA4(ga4Id) {
+    if (!ga4Id || typeof ga4Id !== 'string' || !ga4Id.trim()) return;
+    const id = ga4Id.trim();
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.appendChild(s);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+  }
+
   function applyLinks(links) {
     if (!links) return;
     const map = [
       ['hero-openchat-btn', links.openchat],
+      ['diag-openchat-btn', links.openchat],
       ['footer-openchat-link', links.openchat],
       ['floating-openchat-btn', links.openchat],
       ['footer-lineoa-link', links.line_oa],
-      ['vocus-home-link', links.vocus],
-      ['footer-vocus-link', links.vocus],
+      ['wishlist-btn', links.wishlist],
+      ['footer-wishlist-link', links.wishlist],
     ];
     map.forEach(([id, url]) => {
       const el = document.getElementById(id);
@@ -59,7 +83,7 @@
     track.innerHTML = '';
 
     if (!Array.isArray(deals) || deals.length === 0) {
-      track.innerHTML = '<p class="section-desc">近期戰績整理中，歡迎先使用下方防買貴診斷器。</p>';
+      track.innerHTML = '<p class="section-desc">近期折扣整理中，歡迎先使用下方 3 秒測價工具。</p>';
       return;
     }
 
@@ -154,20 +178,50 @@
     }
   }
 
+  // 輸入防呆：讓爸媽直接輸入包裝上的「總抽數 / 總克數 / 總毫升數」，背後再換算成基準單位
+  function getInputConfig(item) {
+    const label = item.unit_label || '片';
+    if (label === '10抽') {
+      return { title: '總抽數', unitInput: '抽', scale: 10, defaultInput: Math.round(item.default_qty * 10) };
+    }
+    if (label === '100g') {
+      return { title: '總重量', unitInput: '克 (g)', scale: 100, defaultInput: Math.round(item.default_qty * 100) };
+    }
+    if (label === '10ml') {
+      return { title: '總容量', unitInput: 'ml', scale: 10, defaultInput: Math.round(item.default_qty * 10) };
+    }
+    if (label === '100ml') {
+      return { title: '總容量', unitInput: 'ml', scale: 100, defaultInput: Math.round(item.default_qty * 100) };
+    }
+    return { title: '總數', unitInput: label, scale: 1, defaultInput: item.default_qty };
+  }
+
   function selectItem(item) {
     state.selectedItem = item;
+    const cfg = getInputConfig(item);
+    const qtyTitle = document.getElementById('diag-qty-title');
     const unitLabel = document.getElementById('diag-unit-label');
     const qtyInput = document.getElementById('diag-qty');
     const priceInput = document.getElementById('diag-price');
 
-    if (unitLabel) unitLabel.textContent = item.unit_label;
-    if (qtyInput) {
-      qtyInput.value = item.default_qty;
-    }
+    if (qtyTitle) qtyTitle.textContent = cfg.title;
+    if (unitLabel) unitLabel.textContent = cfg.unitInput;
+    if (qtyInput) qtyInput.value = cfg.defaultInput;
     if (priceInput) {
       priceInput.placeholder = item.placeholder_price ? `例如：${item.placeholder_price}` : '請輸入賣場價格';
     }
     evaluateDiagnostic();
+  }
+
+  function setNeedleAngle(deg) {
+    const needle = document.getElementById('gauge-needle');
+    if (needle) {
+      needle.style.transform = `rotate(${deg}deg)`;
+    }
+  }
+
+  function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
   }
 
   function evaluateDiagnostic() {
@@ -177,45 +231,77 @@
     const couponInput = document.getElementById('diag-coupon');
 
     const resultBox = document.getElementById('diag-result');
+    const priceEl = document.getElementById('gauge-price');
     const badgeEl = document.getElementById('result-badge');
     const mathEl = document.getElementById('result-math');
     const noteEl = document.getElementById('result-note');
+    const copyBtn = document.getElementById('copy-diag-btn');
 
-    if (!item || !resultBox || !badgeEl || !mathEl || !noteEl) return;
+    if (!item || !resultBox || !priceEl || !badgeEl || !mathEl || !noteEl) return;
 
+    const cfg = getInputConfig(item);
     const rawPrice = parseFloat(priceInput.value);
-    const qty = parseFloat(qtyInput.value);
+    const rawQty = parseFloat(qtyInput.value);
     const coupon = parseFloat(couponInput.value) || 0;
 
     resultBox.classList.remove('is-idle', 'is-green', 'is-yellow', 'is-red');
 
-    if (Number.isNaN(rawPrice) || rawPrice <= 0 || Number.isNaN(qty) || qty <= 0) {
+    if (Number.isNaN(rawPrice) || rawPrice <= 0 || Number.isNaN(rawQty) || rawQty <= 0) {
       resultBox.classList.add('is-idle');
+      setNeedleAngle(0);
+      priceEl.innerHTML = `NT$ -- <span class="gauge-price-unit">/ ${item.unit_label}</span>`;
       badgeEl.textContent = '等待輸入價格';
       mathEl.textContent = `目前對照基準：${item.name}（90 天平常約 $${formatNumber(item.median_unit_price, 2)} / ${item.unit_label}）`;
-      noteEl.textContent = '輸入賣場標價後，會立即幫您判斷屬於綠燈、黃燈或紅燈區間。';
+      noteEl.textContent = '填好左邊的賣場價格與數量，3 秒就知道現在是好價還是買貴！';
+      state.lastResultText = '';
+      if (copyBtn) copyBtn.hidden = true;
       return;
     }
 
     const netPrice = Math.max(0, rawPrice - coupon);
-    const unitPrice = netPrice / qty;
+    const normalizedQty = rawQty / cfg.scale;
+    const unitPrice = netPrice / normalizedQty;
     const lowThreshold = item.low_unit_price * 1.03;
+    const formattedUnitPrice = formatNumber(unitPrice, 2);
 
-    // 注意：紅綠燈診斷器依規範「不秀 %」，僅給出明確燈號與單價比較
-    mathEl.textContent = `試算單價：約 $${formatNumber(unitPrice, 2)} / ${item.unit_label}（90 天平常約 $${formatNumber(item.median_unit_price, 2)}）`;
+    // 注意：診斷器依規範「不秀 %」，僅給出明確燈號與單價比較
+    priceEl.innerHTML = `NT$ ${formattedUnitPrice} <span class="gauge-price-unit">/ ${item.unit_label}</span>`;
+    mathEl.textContent = `90 天平常約 $${formatNumber(item.median_unit_price, 2)} / ${item.unit_label}`;
 
+    let statusLabel = '';
     if (unitPrice <= lowThreshold) {
       resultBox.classList.add('is-green');
-      badgeEl.textContent = '🟢 綠燈｜接近或達近期低點，推薦入手';
-      noteEl.textContent = '這個價格已經來到近 90 天的漂亮區間，有需要可以直接補貨。';
+      const ratio = lowThreshold > 0 ? (lowThreshold - unitPrice) / lowThreshold : 0;
+      setNeedleAngle(clamp(-42 - ratio * 60, -68, -36));
+      statusLabel = '🟢 綠燈｜接近或達近期低點，推薦入手！';
+      badgeEl.textContent = statusLabel;
+      noteEl.textContent = '這個價格已經來到近 90 天的漂亮區間，有需要可以直接補貨或囤箱。';
     } else if (unitPrice <= item.median_unit_price) {
       resultBox.classList.add('is-yellow');
-      badgeEl.textContent = '🟡 黃燈｜落在平常售價區間，急用可買';
-      noteEl.textContent = '不算買貴但也還沒到低點；若家裡快用完可先買，不急的話建議進群等通知。';
+      const span = Math.max(0.01, item.median_unit_price - lowThreshold);
+      const pos = (unitPrice - lowThreshold) / span;
+      setNeedleAngle(clamp(-14 + pos * 28, -16, 16));
+      statusLabel = '🟡 黃燈｜落在「平常合理區間」';
+      badgeEl.textContent = statusLabel;
+      noteEl.textContent = '這價格跟平常電商售價差不多，家裡急用再買應急即可，不建議大量囤箱。';
     } else {
       resultBox.classList.add('is-red');
-      badgeEl.textContent = '🔴 紅燈｜高於近期平常售價，建議先觀望';
-      noteEl.textContent = '目前賣場價格偏高，建議先別急著結帳，可加入好價群等下次降價提醒。';
+      const over = item.median_unit_price > 0 ? (unitPrice - item.median_unit_price) / item.median_unit_price : 0.2;
+      setNeedleAngle(clamp(36 + over * 80, 36, 68));
+      statusLabel = '🔴 紅燈｜高於近期平常售價，先別急著買';
+      badgeEl.textContent = statusLabel;
+      noteEl.textContent = '目前賣場價格偏貴，先忍住別結帳，進群等下次降到綠燈再出手更省錢！';
+    }
+
+    state.lastResultText =
+      `【育兒精算師查價結果】${item.name}\n` +
+      `實算單價：NT$ ${formattedUnitPrice} / ${item.unit_label}（平常約 $${formatNumber(item.median_unit_price, 2)}）\n` +
+      `判斷：${statusLabel}\n` +
+      `我也用這個 3 秒查價：${window.location.href.split('#')[0]}`;
+
+    if (copyBtn) {
+      copyBtn.hidden = false;
+      copyBtn.textContent = '📋 複製結果傳給隊友';
     }
   }
 
@@ -227,23 +313,27 @@
     if (!Array.isArray(articles) || articles.length === 0) return;
 
     articles.forEach((art) => {
-      const a = document.createElement('a');
-      a.className = 'article-card';
-      a.href = art.url || '#articles';
-      if (art.url && !art.url.startsWith('#')) {
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
+      const isUpcoming = !art.url || art.url === '#articles';
+      const card = document.createElement(isUpcoming ? 'article' : 'a');
+      card.className = `article-card${isUpcoming ? ' is-upcoming' : ''}`;
+
+      if (!isUpcoming) {
+        card.href = art.url;
+        if (art.url.startsWith('http')) {
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+        }
       }
 
-      a.innerHTML = `
+      card.innerHTML = `
         <div>
           <span class="article-tag">${art.tag || '選品評測'}</span>
           <h3 class="article-title">${art.title}</h3>
           <p class="article-desc">${art.desc || ''}</p>
         </div>
-        <span class="article-cta">閱讀完整評測 →</span>
+        <span class="article-cta">${isUpcoming ? '即將上架（籌備中）' : '閱讀完整評測 →'}</span>
       `;
-      grid.appendChild(a);
+      grid.appendChild(card);
     });
   }
 
@@ -270,18 +360,52 @@
     const priceInput = document.getElementById('diag-price');
     const qtyInput = document.getElementById('diag-qty');
     const couponInput = document.getElementById('diag-coupon');
+    const copyBtn = document.getElementById('copy-diag-btn');
 
     if (select) {
       select.addEventListener('change', () => {
         const items = (state.data && state.data.diagnostic_items) || [];
         const found = items.find((item) => item.id === select.value);
-        if (found) selectItem(found);
+        if (found) {
+          selectItem(found);
+          trackEvent('select_diagnostic_item', { item_id: found.id, item_name: found.name });
+        }
       });
     }
 
     [priceInput, qtyInput, couponInput].forEach((input) => {
       if (input) input.addEventListener('input', evaluateDiagnostic);
     });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        if (!state.lastResultText) return;
+        try {
+          await navigator.clipboard.writeText(state.lastResultText);
+          copyBtn.textContent = '✅ 已複製！快貼給隊友看';
+          trackEvent('copy_diagnostic_result', {
+            item_id: state.selectedItem ? state.selectedItem.id : '',
+          });
+          setTimeout(() => {
+            copyBtn.textContent = '📋 複製結果傳給隊友';
+          }, 2500);
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+      });
+    }
+
+    ['hero-openchat-btn', 'diag-openchat-btn', 'floating-openchat-btn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', () => trackEvent('click_openchat_cta', { source: id }));
+      }
+    });
+
+    const wishBtn = document.getElementById('wishlist-btn');
+    if (wishBtn) {
+      wishBtn.addEventListener('click', () => trackEvent('click_wishlist_form'));
+    }
   }
 
   async function init() {
@@ -294,6 +418,7 @@
       const data = await res.json();
       state.data = data;
 
+      initGA4(data.ga4_id);
       applyLinks(data.links);
       renderAnnouncement(data.announcement);
       renderDeals(data.recent_deals, data.updated_at);
