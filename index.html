@@ -18,9 +18,9 @@
         <span>育兒精算師</span>
       </a>
       <nav class="header-nav" aria-label="主導覽">
-        <a href="#deals">近期戰績</a>
-        <a href="#diagnostic">防買貴診斷</a>
-        <a href="#articles">深度評測</a>
+        <a href="#deals">超猛折扣</a>
+        <a href="#diagnostic">買貴了嗎？</a>
+        <a href="#articles">實測評比</a>
       </nav>
     </div>
   </header>
@@ -32,26 +32,26 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <p class="hero-eyebrow">母嬰剛需消耗品｜90 天價格實測盯盤</p>
-        <h1 id="hero-title">不看假促銷標語，<br>接近近期低點才出手。</h1>
-        <p class="hero-sub">每天幫爸媽把關尿布、濕紙巾與成長奶粉的真實單價，只挑接近或達近期低點的好價通知。</p>
+        <h1 id="hero-title">別被假特價騙了！<br>真的便宜，我們才通知你。</h1>
+        <p class="hero-sub">每天幫爸媽盯緊尿布、濕紙巾與 1 歲以上奶粉的 90 天真實價格，避開先漲後降的假促銷，一掉到近期低點馬上通知。</p>
         <div class="hero-actions" id="hero-cta-wrap">
           <a id="hero-openchat-btn" href="#join-community" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-            免費加入即時好價群
+            免費進 LINE 群搶好價
           </a>
           <a href="#diagnostic" class="btn btn-secondary">
-            先測目前賣場價
+            先算我看到的價錢貴不貴
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 2. 近期 3～7 天超級破盤戰績牆 -->
+    <!-- 2. 近日超猛折扣 -->
     <section id="deals" class="section" aria-labelledby="deals-title">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="deals-title" class="section-title">近期精選好價戰績</h2>
-            <p class="section-desc">對照過去 90 天平常售價，只留下真正划算的入手紀錄。</p>
+            <h2 id="deals-title" class="section-title">近日超猛折扣</h2>
+            <p class="section-desc">這幾天剛抓到的超低價！對照過去 90 天平常賣價，看看進群的爸媽省了多少。</p>
           </div>
           <span id="deals-updated" class="meta-updated tabular-nums">更新中...</span>
         </div>
@@ -61,13 +61,13 @@
       </div>
     </section>
 
-    <!-- 3. 精選品紅綠燈防買貴診斷器（不秀 %） -->
+    <!-- 3. 買貴了嗎？3 秒測出便不便宜（不秀 %） -->
     <section id="diagnostic" class="section section-alt" aria-labelledby="diag-title">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="diag-title" class="section-title">紅綠燈防買貴診斷器</h2>
-            <p class="section-desc">輸入賣場看到的價格與入數，立刻對照 90 天真實行情判斷值不值得買。</p>
+            <h2 id="diag-title" class="section-title">買貴了嗎？3 秒測出便不便宜</h2>
+            <p class="section-desc">把你在賣場看到的總價和數量填進去，馬上告訴你是「超划算綠燈」還是「買貴了紅燈」。</p>
           </div>
         </div>
 
@@ -89,7 +89,7 @@
                   <input id="diag-price" type="number" inputmode="decimal" min="1" step="1" class="form-control tabular-nums" placeholder="例如：1188">
                 </div>
                 <div class="form-group">
-                  <label for="diag-qty">總數（<span id="diag-unit-label">片</span>）</label>
+                  <label for="diag-qty"><span id="diag-qty-title">總數</span>（<span id="diag-unit-label">片</span>）</label>
                   <input id="diag-qty" type="number" inputmode="decimal" min="0.1" step="any" class="form-control tabular-nums" placeholder="例如：180">
                 </div>
               </div>
@@ -108,25 +108,62 @@
             </form>
 
             <div id="diag-result" class="diag-result is-idle" aria-live="polite">
+              <div class="gauge-wrap" aria-hidden="true">
+                <svg viewBox="0 0 300 170" class="gauge-svg">
+                  <path d="M 45 145 A 105 105 0 0 1 110 48" fill="none" stroke="#1E7B48" stroke-width="22" stroke-linecap="round" />
+                  <path d="M 118 45 A 105 105 0 0 1 182 45" fill="none" stroke="#D99B26" stroke-width="22" stroke-linecap="butt" />
+                  <path d="M 190 48 A 105 105 0 0 1 255 145" fill="none" stroke="#C93B3B" stroke-width="22" stroke-linecap="round" />
+                  <text x="38" y="166" font-size="13" font-weight="700" fill="#1E7B48" text-anchor="middle">好價</text>
+                  <text x="150" y="24" font-size="13" font-weight="700" fill="#92610B" text-anchor="middle">平常價</text>
+                  <text x="262" y="166" font-size="13" font-weight="700" fill="#B43C2E" text-anchor="middle">偏貴</text>
+                  <g id="gauge-needle" class="gauge-needle">
+                    <line x1="150" y1="145" x2="150" y2="58" stroke="#243442" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="150" cy="145" r="9" fill="#243442" />
+                    <circle cx="150" cy="145" r="4" fill="#FFFFFF" />
+                  </g>
+                </svg>
+              </div>
+
+              <p class="gauge-unit-caption">精算真實到手單價</p>
+              <div id="gauge-price" class="gauge-price-value tabular-nums">NT$ -- <span class="gauge-price-unit">/ 片</span></div>
               <div class="result-badge" id="result-badge">等待輸入價格</div>
-              <p class="result-math tabular-nums" id="result-math">選擇品項並輸入賣場標價，即可顯示單價與燈號建議。</p>
-              <p class="result-note" id="result-note">小提醒：部分賣場需先領券才享優惠，建議以結帳頁最終金額試算。</p>
+              <p class="result-math tabular-nums" id="result-math">填好左邊的賣場價格，馬上幫您對照 90 天行情。</p>
+              <p class="result-note" id="result-note">小提醒：部分賣場需先領券才享優惠，建議用結帳頁最終金額試算。</p>
+
+              <div class="gauge-actions">
+                <button type="button" id="copy-diag-btn" class="btn-copy" hidden>📋 複製結果傳給隊友</button>
+                <p class="gauge-cta-prompt">不想每次自己查？加入 LINE 破盤群，下次這款掉進綠燈好價區，第一時間通知你！</p>
+                <a id="diag-openchat-btn" href="#join-community" class="btn btn-primary gauge-cta-btn" target="_blank" rel="noopener noreferrer">
+                  🔔 加入 LINE 破盤群等綠燈通知
+                </a>
+              </div>
             </div>
           </div>
+        </div>
+
+        <!-- 商品許願池 -->
+        <div class="wishlist-banner">
+          <div>
+            <h3 class="wishlist-title">💡 找不到你常買的品牌或尺寸？</h3>
+            <p class="wishlist-desc">告訴我們你想追蹤的尿布、濕紙巾或 1 歲以上奶粉，每月依許願人數優先加入盯盤名單！（依法規不收錄 1 歲以下嬰兒配方奶）</p>
+          </div>
+          <a id="wishlist-btn" href="https://forms.gle/eDcfGRa8KFWpjG3A9" class="btn btn-outline-green" target="_blank" rel="noopener noreferrer">
+            點此填寫商品許願池 →
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 4. 方格子深度評測 -->
+    <!-- 4. 爸媽必看：熱銷育兒品實測比較 -->
     <section id="articles" class="section" aria-labelledby="articles-title">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="articles-title" class="section-title">深度選品與避坑評測</h2>
-            <p class="section-desc">推車、汽座、奶粉與尿布的實測拆解，幫爸媽省下買錯的冤枉錢。</p>
+            <h2 id="articles-title" class="section-title">爸媽必看：熱銷育兒品實測比較</h2>
+            <p class="section-desc">不看業配話術，直接拿規格和單價算給你看，幫你挑對東西、少花冤枉錢。</p>
           </div>
-          <a id="vocus-home-link" href="#articles" class="btn btn-outline-green" target="_blank" rel="noopener noreferrer">
-            前往方格子專欄
+          <a id="vocus-home-link" href="./articles/" class="btn btn-outline-green">
+            查看全部評測
           </a>
         </div>
         <div id="articles-grid" class="articles-grid">
@@ -146,7 +183,8 @@
           <div class="footer-links">
             <a id="footer-openchat-link" href="#join-community" target="_blank" rel="noopener noreferrer">LINE 即時好價群</a>
             <a id="footer-lineoa-link" href="#line-oa" target="_blank" rel="noopener noreferrer">LINE 官方帳號</a>
-            <a id="footer-vocus-link" href="#articles" target="_blank" rel="noopener noreferrer">方格子深度評測</a>
+            <a id="footer-wishlist-link" href="https://forms.gle/eDcfGRa8KFWpjG3A9" target="_blank" rel="noopener noreferrer">商品許願池</a>
+            <a id="footer-vocus-link" href="./articles/">實測評比專區</a>
           </div>
         </div>
         <div>
