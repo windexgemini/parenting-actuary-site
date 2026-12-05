@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>育兒精算師｜母嬰好價情報與防買貴診斷</title>
   <meta name="description" content="每日幫爸媽盯盤 90 天真實成交價，接近或達近期低點才通知。內建 15 款以上母嬰消耗品紅綠燈防買貴診斷器，一秒算清有沒有買貴。">
+  <link rel="icon" type="image/png" href="assets/avatar_badge.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" id="brand-logo">
-        <span class="brand-mark" aria-hidden="true">精</span>
+        <img src="assets/avatar_badge.png" alt="" class="brand-avatar" width="36" height="36" aria-hidden="true">
         <span>育兒精算師</span>
       </a>
       <nav class="header-nav" aria-label="主導覽">
@@ -30,17 +31,23 @@
   <main id="top">
     <!-- 1. 首屏門面 -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-inner">
-        <p class="hero-eyebrow">母嬰剛需消耗品｜90 天價格實測盯盤</p>
-        <h1 id="hero-title">別被假特價騙了！<br>真的便宜，我們才通知你。</h1>
-        <p class="hero-sub">每天幫爸媽盯緊尿布、濕紙巾與 1 歲以上奶粉的 90 天真實價格，避開先漲後降的假促銷，一掉到近期低點馬上通知。</p>
-        <div class="hero-actions" id="hero-cta-wrap">
-          <a id="hero-openchat-btn" href="#join-community" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-            免費進 LINE 群搶好價
-          </a>
-          <a href="#diagnostic" class="btn btn-secondary">
-            先算我看到的價錢貴不貴
-          </a>
+      <div class="container hero-layout">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">母嬰剛需消耗品｜90 天價格實測盯盤</p>
+          <h1 id="hero-title">別被假特價騙了！<br>真的便宜，我們才通知你。</h1>
+          <p class="hero-sub">每天幫爸媽盯緊尿布、濕紙巾與 1 歲以上奶粉的 90 天真實價格，避開先漲後降的假促銷，一掉到近期低點馬上通知。</p>
+          <div class="hero-actions" id="hero-cta-wrap">
+            <a id="hero-openchat-btn" href="#join-community" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              免費進 LINE 群搶好價
+            </a>
+            <a href="#diagnostic" class="btn btn-secondary">
+              先算我看到的價錢貴不貴
+            </a>
+          </div>
+        </div>
+        <div class="hero-mascots" aria-hidden="true">
+          <img src="assets/mascot_otter.png" alt="" class="hero-mascot hero-mascot-otter" width="160" height="191" loading="eager">
+          <img src="assets/mascot_pony.png" alt="" class="hero-mascot hero-mascot-pony" width="160" height="195" loading="eager">
         </div>
       </div>
     </section>
@@ -49,9 +56,12 @@
     <section id="deals" class="section" aria-labelledby="deals-title">
       <div class="container">
         <div class="section-header">
-          <div>
-            <h2 id="deals-title" class="section-title">近日超猛折扣</h2>
-            <p class="section-desc">這幾天剛抓到的超低價！對照過去 90 天平常賣價，看看進群的爸媽省了多少。</p>
+          <div class="section-title-with-mascot">
+            <img src="assets/mascot_otter.png" alt="" class="section-mini-mascot" width="44" height="53" aria-hidden="true" loading="lazy">
+            <div>
+              <h2 id="deals-title" class="section-title">近日超猛折扣</h2>
+              <p class="section-desc">這幾天剛抓到的超低價！對照過去 90 天平常賣價，看看進群的爸媽省了多少。</p>
+            </div>
           </div>
           <span id="deals-updated" class="meta-updated tabular-nums">更新中...</span>
         </div>
