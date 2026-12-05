@@ -82,16 +82,13 @@ body {
   letter-spacing: -0.01em;
 }
 
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background-color: var(--brand-green);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: 0.95rem;
-  font-weight: 700;
+.brand-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 1px 4px rgba(31, 45, 61, 0.14);
 }
 
 .header-nav {
@@ -130,10 +127,84 @@ body {
   background-color: var(--brand-green);
   color: #FFFFFF;
   padding: 36px 0 40px;
+  overflow: hidden;
+}
+
+.hero-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .hero-inner {
-  max-width: 720px;
+  max-width: 640px;
+}
+
+.hero-mascots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px 6px;
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06) 72%, transparent 100%);
+  align-self: center;
+}
+
+.hero-mascot {
+  height: 112px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(15, 35, 50, 0.22));
+  transition: transform 0.22s ease;
+}
+
+.hero-mascot-otter {
+  transform: rotate(-3deg);
+}
+
+.hero-mascot-pony {
+  transform: rotate(3deg);
+}
+
+.hero-mascot:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.section-title-with-mascot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-mini-mascot {
+  width: 44px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(31, 45, 61, 0.14));
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 44px 0 48px;
+  }
+
+  .hero-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .hero-mascots {
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 16px 24px 10px;
+  }
+
+  .hero-mascot {
+    height: 168px;
+  }
 }
 
 .hero-eyebrow {
