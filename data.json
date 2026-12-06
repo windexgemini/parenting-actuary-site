@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "ga4_id": "",
   "announcement": "",
   "links": {
@@ -11,67 +11,67 @@
   "recent_deals": [
     {
       "category": "紙尿褲",
-      "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 9~14kg, L, 138片",
-      "median_unit_price": 7.93,
-      "captured_unit_price": 6.48,
-      "captured_total_price": 894,
+      "name": "Pampers 幫寶適 原廠公司貨 極上守護 一級幫黏貼型護膚尿布/紙尿褲, 198片, 小碼 (S)",
+      "median_unit_price": 5.28,
+      "captured_unit_price": 4.6,
+      "captured_total_price": 910,
       "unit_label": "片",
-      "save_pct": 18,
+      "save_pct": 13,
       "platform": "酷澎官方直營",
-      "date": "12/05"
+      "date": "12/06"
     },
     {
       "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫黏貼型紙尿褲/尿布 12~17kg, XL, 152片",
-      "median_unit_price": 7.82,
-      "captured_unit_price": 5.65,
-      "captured_total_price": 859,
+      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 15kg以上, 2XL, 104片",
+      "median_unit_price": 12.27,
+      "captured_unit_price": 10.57,
+      "captured_total_price": 1099,
       "unit_label": "片",
-      "save_pct": 28,
+      "save_pct": 14,
       "platform": "酷澎官方直營",
-      "date": "12/05"
+      "date": "12/06"
     },
     {
       "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫黏貼型尿布, S, 264片",
-      "median_unit_price": 4.14,
-      "captured_unit_price": 3.49,
-      "captured_total_price": 921,
+      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 12~17kg, XL, 152片",
+      "median_unit_price": 8.12,
+      "captured_unit_price": 5.95,
+      "captured_total_price": 904,
       "unit_label": "片",
-      "save_pct": 16,
+      "save_pct": 27,
       "platform": "酷澎官方直營",
-      "date": "12/05"
-    },
-    {
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 9~14kg, L, 168片",
-      "median_unit_price": 7.13,
-      "captured_unit_price": 5.92,
-      "captured_total_price": 995,
-      "unit_label": "片",
-      "save_pct": 17,
-      "platform": "酷澎官方直營",
-      "date": "12/05"
+      "date": "12/06"
     },
     {
       "category": "濕紙巾",
-      "name": "JOYFUL NAPKIN 悅棉 純水柔濕巾 綠色 掀蓋式 180 x 140mm, 80張, 20包",
-      "median_unit_price": 0.18,
-      "captured_unit_price": 0.14,
-      "captured_total_price": 229,
+      "name": "comet Original 嬰兒用濕紙巾 掀蓋式 加厚型, 50gsm, 100張, 10包",
+      "median_unit_price": 0.27,
+      "captured_unit_price": 0.25,
+      "captured_total_price": 250,
       "unit_label": "10抽",
-      "save_pct": 22,
+      "save_pct": 7,
       "platform": "酷澎官方直營",
-      "date": "12/05"
+      "date": "12/06"
     },
     {
-      "category": "濕紙巾",
-      "name": "Bebeen Light Baby 掀蓋式嬰兒濕巾, 100張, 10包",
-      "median_unit_price": 0.31,
-      "captured_unit_price": 0.29,
-      "captured_total_price": 291,
-      "unit_label": "10抽",
-      "save_pct": 6,
+      "category": "成長奶粉",
+      "name": "Fernleaf 豐力富 Nature 全護幼兒成長奶粉 3號 1~3歲, 1.5kg, 1罐",
+      "median_unit_price": 0.44,
+      "captured_unit_price": 0.39,
+      "captured_total_price": 587,
+      "unit_label": "100g",
+      "save_pct": 11,
+      "platform": "酷澎官方直營",
+      "date": "12/06"
+    },
+    {
+      "category": "紙尿褲",
+      "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 4~8kg, S, 216片",
+      "median_unit_price": 5.36,
+      "captured_unit_price": 4.59,
+      "captured_total_price": 992,
+      "unit_label": "片",
+      "save_pct": 14,
       "platform": "酷澎官方直營",
       "date": "12/05"
     }
