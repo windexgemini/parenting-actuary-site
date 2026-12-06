@@ -96,7 +96,7 @@
 
       const cat = document.createElement('span');
       cat.className = 'deal-cat';
-      cat.textContent = deal.category || '精選';
+      cat.textContent = deal.badge || `🟢 ${deal.category || '精選'}`;
 
       const save = document.createElement('span');
       save.className = 'deal-save tabular-nums';
@@ -251,7 +251,7 @@
       setNeedleAngle(0);
       priceEl.innerHTML = `NT$ -- <span class="gauge-price-unit">/ ${item.unit_label}</span>`;
       badgeEl.textContent = '等待輸入價格';
-      mathEl.textContent = `目前對照基準：${item.name}（90 天平常約 $${formatNumber(item.median_unit_price, 2)} / ${item.unit_label}）`;
+      mathEl.textContent = `目前對照基準：${item.name}（平常約 $${formatNumber(item.median_unit_price, 2)} / ${item.unit_label}）`;
       noteEl.textContent = '填好左邊的賣場價格與數量，3 秒就知道現在是好價還是買貴！';
       state.lastResultText = '';
       if (copyBtn) copyBtn.hidden = true;
@@ -266,31 +266,31 @@
 
     // 注意：診斷器依規範「不秀 %」，僅給出明確燈號與單價比較
     priceEl.innerHTML = `NT$ ${formattedUnitPrice} <span class="gauge-price-unit">/ ${item.unit_label}</span>`;
-    mathEl.textContent = `90 天平常約 $${formatNumber(item.median_unit_price, 2)} / ${item.unit_label}`;
+    mathEl.textContent = `平常約 $${formatNumber(item.median_unit_price, 2)} / ${item.unit_label}`;
 
     let statusLabel = '';
     if (unitPrice <= lowThreshold) {
       resultBox.classList.add('is-green');
       const ratio = lowThreshold > 0 ? (lowThreshold - unitPrice) / lowThreshold : 0;
       setNeedleAngle(clamp(-42 - ratio * 60, -68, -36));
-      statusLabel = '🟢 綠燈｜接近或達近期低點，推薦入手！';
+      statusLabel = '🟢 可以買｜已達近期低點';
       badgeEl.textContent = statusLabel;
-      noteEl.textContent = '這個價格已經來到近 90 天的漂亮區間，有需要可以直接補貨或囤箱。';
+      noteEl.textContent = '這個價格已經來到近期漂亮區間，有需要可以直接入手或囤箱。';
     } else if (unitPrice <= item.median_unit_price) {
       resultBox.classList.add('is-yellow');
       const span = Math.max(0.01, item.median_unit_price - lowThreshold);
       const pos = (unitPrice - lowThreshold) / span;
       setNeedleAngle(clamp(-14 + pos * 28, -16, 16));
-      statusLabel = '🟡 黃燈｜落在「平常合理區間」';
+      statusLabel = '🟡 再看看｜落在平常合理區間';
       badgeEl.textContent = statusLabel;
       noteEl.textContent = '這價格跟平常電商售價差不多，家裡急用再買應急即可，不建議大量囤箱。';
     } else {
       resultBox.classList.add('is-red');
       const over = item.median_unit_price > 0 ? (unitPrice - item.median_unit_price) / item.median_unit_price : 0.2;
       setNeedleAngle(clamp(36 + over * 80, 36, 68));
-      statusLabel = '🔴 紅燈｜高於近期平常售價，先別急著買';
+      statusLabel = '🔴 不要買｜高於平常售價';
       badgeEl.textContent = statusLabel;
-      noteEl.textContent = '目前賣場價格偏貴，先忍住別結帳，進群等下次降到綠燈再出手更省錢！';
+      noteEl.textContent = '目前賣場價格偏貴，先忍住別結帳，進群等下次降到 🟢 好價再出手更省錢！';
     }
 
     state.lastResultText =
