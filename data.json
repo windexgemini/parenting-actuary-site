@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "ga4_id": "",
   "announcement": "",
   "links": {
@@ -10,7 +10,20 @@
   },
   "recent_deals": [
     {
-      "category": "紙尿褲",
+      "badge": "🟡 再看看",
+      "category": "濕紙巾",
+      "name": "comet Baby Wipes Signature 壓紋寶寶濕紙巾 掀蓋式 加厚型, 55g, 100張, 20包",
+      "median_unit_price": 0.33,
+      "captured_unit_price": 0.32,
+      "captured_total_price": 631,
+      "unit_label": "10抽",
+      "save_pct": 3,
+      "platform": "酷澎官方直營",
+      "date": "12/07"
+    },
+    {
+      "badge": "🟢 可以買",
+      "category": "黏貼型尿布",
       "name": "Pampers 幫寶適 原廠公司貨 極上守護 一級幫黏貼型護膚尿布/紙尿褲, 198片, 小碼 (S)",
       "median_unit_price": 5.28,
       "captured_unit_price": 4.6,
@@ -21,7 +34,8 @@
       "date": "12/06"
     },
     {
-      "category": "紙尿褲",
+      "badge": "🟢 可以買",
+      "category": "拉拉褲",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 15kg以上, 2XL, 104片",
       "median_unit_price": 12.27,
       "captured_unit_price": 10.57,
@@ -32,7 +46,8 @@
       "date": "12/06"
     },
     {
-      "category": "紙尿褲",
+      "badge": "🟢 可以買",
+      "category": "拉拉褲",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 12~17kg, XL, 152片",
       "median_unit_price": 8.12,
       "captured_unit_price": 5.95,
@@ -43,6 +58,7 @@
       "date": "12/06"
     },
     {
+      "badge": "🟡 再看看",
       "category": "濕紙巾",
       "name": "comet Original 嬰兒用濕紙巾 掀蓋式 加厚型, 50gsm, 100張, 10包",
       "median_unit_price": 0.27,
@@ -54,6 +70,7 @@
       "date": "12/06"
     },
     {
+      "badge": "🟢 可以買",
       "category": "成長奶粉",
       "name": "Fernleaf 豐力富 Nature 全護幼兒成長奶粉 3號 1~3歲, 1.5kg, 1罐",
       "median_unit_price": 0.44,
@@ -63,33 +80,12 @@
       "save_pct": 11,
       "platform": "酷澎官方直營",
       "date": "12/06"
-    },
-    {
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 4~8kg, S, 216片",
-      "median_unit_price": 5.36,
-      "captured_unit_price": 4.59,
-      "captured_total_price": 992,
-      "unit_label": "片",
-      "save_pct": 14,
-      "platform": "酷澎官方直營",
-      "date": "12/05"
     }
   ],
   "diagnostic_items": [
     {
-      "id": "009.004.034.000.000.000-500x3",
-      "category": "精選好物",
-      "name": "Johnson's 嬌生 溫和潤膚乳 0歲以上, 500ml, 3瓶",
-      "unit_label": "片",
-      "default_qty": 1500,
-      "median_unit_price": 0.29,
-      "low_unit_price": 0.27,
-      "placeholder_price": 405
-    },
-    {
       "id": "001.001.004.001.002.000-198",
-      "category": "紙尿褲",
+      "category": "黏貼型尿布",
       "name": "Pampers 幫寶適 原廠公司貨 極上守護 一級幫黏貼型護膚尿布/紙尿褲, 198片, 小碼 (S)",
       "unit_label": "片",
       "default_qty": 198,
@@ -99,7 +95,7 @@
     },
     {
       "id": "001.001.001.001.004.000-138",
-      "category": "紙尿褲",
+      "category": "黏貼型尿布",
       "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 9~14kg, L, 138片",
       "unit_label": "片",
       "default_qty": 138,
@@ -109,7 +105,7 @@
     },
     {
       "id": "001.001.001.001.003.000-180",
-      "category": "紙尿褲",
+      "category": "黏貼型尿布",
       "name": "Pampers 幫寶適 日本境內版 黏貼型紙尿褲/尿布, M, 180片",
       "unit_label": "片",
       "default_qty": 180,
@@ -119,7 +115,7 @@
     },
     {
       "id": "001.001.001.001.002.000-216",
-      "category": "紙尿褲",
+      "category": "黏貼型尿布",
       "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 4~8kg, S, 216片",
       "unit_label": "片",
       "default_qty": 216,
@@ -128,68 +124,8 @@
       "placeholder_price": 1065
     },
     {
-      "id": "001.001.001.001.001.000-216",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 5kg以下, NB, 216片",
-      "unit_label": "片",
-      "default_qty": 216,
-      "median_unit_price": 4.99,
-      "low_unit_price": 4.59,
-      "placeholder_price": 991
-    },
-    {
-      "id": "001.001.002.001.004.000-156",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 超薄乾爽 黏貼型尿布 9~14kg, L, 156片",
-      "unit_label": "片",
-      "default_qty": 156,
-      "median_unit_price": 7.46,
-      "low_unit_price": 6.86,
-      "placeholder_price": 1070
-    },
-    {
-      "id": "001.001.003.001.005.000-152",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫黏貼型紙尿褲/尿布 12~17kg, XL, 152片",
-      "unit_label": "片",
-      "default_qty": 152,
-      "median_unit_price": 7.82,
-      "low_unit_price": 6.78,
-      "placeholder_price": 1031
-    },
-    {
-      "id": "001.001.003.001.004.000-184",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫黏貼型紙尿褲/尿布 9~14kg, L, 184片",
-      "unit_label": "片",
-      "default_qty": 184,
-      "median_unit_price": 5.92,
-      "low_unit_price": 5.45,
-      "placeholder_price": 1003
-    },
-    {
-      "id": "001.001.003.001.003.000-216",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫黏貼型紙尿褲/尿布 6~11kg, M, 216片",
-      "unit_label": "片",
-      "default_qty": 216,
-      "median_unit_price": 5.55,
-      "low_unit_price": 5.05,
-      "placeholder_price": 1091
-    },
-    {
-      "id": "001.001.003.001.002.000-264",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫黏貼型尿布, S, 264片",
-      "unit_label": "片",
-      "default_qty": 264,
-      "median_unit_price": 4.14,
-      "low_unit_price": 3.81,
-      "placeholder_price": 1006
-    },
-    {
       "id": "001.001.003.002.009.000-88",
-      "category": "紙尿褲",
+      "category": "拉拉褲",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 17kg以上, 3XL, 88片",
       "unit_label": "片",
       "default_qty": 88,
@@ -199,7 +135,7 @@
     },
     {
       "id": "001.001.003.002.006.000-104",
-      "category": "紙尿褲",
+      "category": "拉拉褲",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 15kg以上, 2XL, 104片",
       "unit_label": "片",
       "default_qty": 104,
@@ -209,7 +145,7 @@
     },
     {
       "id": "001.001.003.002.005.000-152",
-      "category": "紙尿褲",
+      "category": "拉拉褲",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 12~17kg, XL, 152片",
       "unit_label": "片",
       "default_qty": 152,
@@ -219,7 +155,7 @@
     },
     {
       "id": "001.001.003.002.004.000-168",
-      "category": "紙尿褲",
+      "category": "拉拉褲",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 9~14kg, L, 168片",
       "unit_label": "片",
       "default_qty": 168,
@@ -228,54 +164,124 @@
       "placeholder_price": 1099
     },
     {
-      "id": "001.001.003.002.003.000-200",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 6~11kg, M, 200片",
-      "unit_label": "片",
+      "id": "002.003.000.004.000.000-80x18",
+      "category": "濕紙巾",
+      "name": "HUGGIES 好奇 純水嬰兒濕巾 加厚型 掀蓋式, 80張, 18包",
+      "unit_label": "10抽",
+      "default_qty": 1440,
+      "median_unit_price": 0.42,
+      "low_unit_price": 0.39,
+      "placeholder_price": 562
+    },
+    {
+      "id": "002.004.000.004.000.000-80x6",
+      "category": "濕紙巾",
+      "name": "Johnson's 嬌生 嬰兒純水潔膚柔濕巾 棉柔加厚型 掀蓋式, 80張, 6包",
+      "unit_label": "10抽",
+      "default_qty": 480,
+      "median_unit_price": 0.49,
+      "low_unit_price": 0.45,
+      "placeholder_price": 216
+    },
+    {
+      "id": "002.005.000.004.000.000-80x20",
+      "category": "濕紙巾",
+      "name": "JOYFUL NAPKIN 悅棉 純水柔濕巾 綠色 掀蓋式 180 x 140mm, 80張, 20包",
+      "unit_label": "10抽",
+      "default_qty": 1600,
+      "median_unit_price": 0.18,
+      "low_unit_price": 0.15,
+      "placeholder_price": 240
+    },
+    {
+      "id": "005.013.020.000.000.000-800x3",
+      "category": "成長奶粉",
+      "name": "Nestle 雀巢 NAN 能恩全護 幼兒營養成長配方奶粉 3號 1~3歲, 800g, 3罐",
+      "unit_label": "100g",
+      "default_qty": 2400,
+      "median_unit_price": 1.41,
+      "low_unit_price": 1.3,
+      "placeholder_price": 3120
+    },
+    {
+      "id": "005.014.021.000.000.000-800x1",
+      "category": "成長奶粉",
+      "name": "meiji 明治 成長配方食品 1~3歲, 800g, 1罐",
+      "unit_label": "100g",
+      "default_qty": 800,
+      "median_unit_price": 0.61,
+      "low_unit_price": 0.56,
+      "placeholder_price": 448
+    },
+    {
+      "id": "005.014.021.000.000.000-28x20x1",
+      "category": "成長奶粉",
+      "name": "meiji 明治 樂樂Q貝 成長配方食品 1~3歲, 28g, 20袋, 1盒",
+      "unit_label": "100g",
+      "default_qty": 560,
+      "median_unit_price": 0.8,
+      "low_unit_price": 0.74,
+      "placeholder_price": 414
+    },
+    {
+      "id": "009.004.034.000.000.000-500x3",
+      "category": "清潔洗沐",
+      "name": "Johnson's 嬌生 溫和潤膚乳 0歲以上, 500ml, 3瓶",
+      "unit_label": "100ml",
+      "default_qty": 1500,
+      "median_unit_price": 0.29,
+      "low_unit_price": 0.27,
+      "placeholder_price": 405
+    },
+    {
+      "id": "006.018.033.000.000.000-70x1",
+      "category": "清潔洗沐",
+      "name": "Cetaphil 舒特膚 Baby 舒緩護膚膏 屁屁膏, 70g, 1條",
+      "unit_label": "100ml",
+      "default_qty": 70,
+      "median_unit_price": 2.27,
+      "low_unit_price": 2.09,
+      "placeholder_price": 146
+    },
+    {
+      "id": "006.019.045.000.000.000-200x1",
+      "category": "清潔洗沐",
+      "name": "Baby sebamed 施巴 台灣公司貨 嬰兒護膚膏, 200g, 1條",
+      "unit_label": "100ml",
       "default_qty": 200,
-      "median_unit_price": 5.5,
-      "low_unit_price": 5.06,
-      "placeholder_price": 1012
+      "median_unit_price": 2.04,
+      "low_unit_price": 1.88,
+      "placeholder_price": 376
     },
     {
-      "id": "001.001.001.002.005.000-136",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 日本境內版 褲型尿布 12~22kg, XL, 136片",
+      "id": "001.001.001.003.005.000-144",
+      "category": "精選好物",
+      "name": "Pampers 幫寶適 日本境內版 極上守護巧虎晚安褲 12~17 公斤, XL, 144片",
       "unit_label": "片",
-      "default_qty": 136,
-      "median_unit_price": 9.91,
-      "low_unit_price": 8.82,
-      "placeholder_price": 1200
+      "default_qty": 144,
+      "median_unit_price": 12.49,
+      "low_unit_price": 11.49,
+      "placeholder_price": 1655
     },
     {
-      "id": "001.001.001.002.004.000-132",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 日本境內版 褲型尿布 9~14kg, L, 132片",
-      "unit_label": "片",
-      "default_qty": 132,
-      "median_unit_price": 9.92,
-      "low_unit_price": 8.77,
-      "placeholder_price": 1158
-    },
-    {
-      "id": "001.001.001.002.003.000-168",
-      "category": "紙尿褲",
-      "name": "Pampers 幫寶適 日本境內版 褲型尿布 6~12kg, M, 168片",
+      "id": "001.001.001.003.004.000-168",
+      "category": "精選好物",
+      "name": "Pampers 幫寶適 日本境內版 極上守護巧虎晚安褲 9~14 公斤, L, 168片",
       "unit_label": "片",
       "default_qty": 168,
-      "median_unit_price": 5.99,
-      "low_unit_price": 5.51,
-      "placeholder_price": 926
+      "median_unit_price": 10.95,
+      "low_unit_price": 10.07,
+      "placeholder_price": 1692
     },
     {
-      "id": "001.001.001.003.006.000-120",
+      "id": "002.007.000.004.000.000-80x10",
       "category": "精選好物",
-      "name": "Pampers 幫寶適 日本境內版 褲型 極上守護巧虎晚安褲 15~28 公斤, 2XL, 120片",
+      "name": "Bebeen 嬰兒溼紙巾 掀蓋式, 80張, 10包",
       "unit_label": "片",
-      "default_qty": 120,
-      "median_unit_price": 13.97,
-      "low_unit_price": 12.85,
-      "placeholder_price": 1542
+      "default_qty": 800,
+      "median_unit_price": 0.54,
+      "low_unit_price": 0.5,
+      "placeholder_price": 400
     }
   ],
   "articles": [
