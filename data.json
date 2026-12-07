@@ -11,19 +11,19 @@
   "recent_deals": [
     {
       "badge": "🟡 再看看",
-      "category": "濕紙巾",
+      "category": "02 濕紙巾",
       "name": "comet Baby Wipes Signature 壓紋寶寶濕紙巾 掀蓋式 加厚型, 55g, 100張, 20包",
       "median_unit_price": 0.33,
       "captured_unit_price": 0.32,
       "captured_total_price": 631,
-      "unit_label": "10抽",
+      "unit_label": "張",
       "save_pct": 3,
       "platform": "酷澎官方直營",
       "date": "12/07"
     },
     {
       "badge": "🟢 可以買",
-      "category": "黏貼型尿布",
+      "category": "01 尿布",
       "name": "Pampers 幫寶適 原廠公司貨 極上守護 一級幫黏貼型護膚尿布/紙尿褲, 198片, 小碼 (S)",
       "median_unit_price": 5.28,
       "captured_unit_price": 4.6,
@@ -35,7 +35,7 @@
     },
     {
       "badge": "🟢 可以買",
-      "category": "拉拉褲",
+      "category": "01 尿布",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 15kg以上, 2XL, 104片",
       "median_unit_price": 12.27,
       "captured_unit_price": 10.57,
@@ -47,7 +47,7 @@
     },
     {
       "badge": "🟢 可以買",
-      "category": "拉拉褲",
+      "category": "01 尿布",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 12~17kg, XL, 152片",
       "median_unit_price": 8.12,
       "captured_unit_price": 5.95,
@@ -59,24 +59,24 @@
     },
     {
       "badge": "🟡 再看看",
-      "category": "濕紙巾",
+      "category": "02 濕紙巾",
       "name": "comet Original 嬰兒用濕紙巾 掀蓋式 加厚型, 50gsm, 100張, 10包",
       "median_unit_price": 0.27,
       "captured_unit_price": 0.25,
       "captured_total_price": 250,
-      "unit_label": "10抽",
+      "unit_label": "張",
       "save_pct": 7,
       "platform": "酷澎官方直營",
       "date": "12/06"
     },
     {
       "badge": "🟢 可以買",
-      "category": "成長奶粉",
+      "category": "05 奶瓶餐具/哺育用品",
       "name": "Fernleaf 豐力富 Nature 全護幼兒成長奶粉 3號 1~3歲, 1.5kg, 1罐",
       "median_unit_price": 0.44,
       "captured_unit_price": 0.39,
       "captured_total_price": 587,
-      "unit_label": "100g",
+      "unit_label": "g",
       "save_pct": 11,
       "platform": "酷澎官方直營",
       "date": "12/06"
@@ -84,8 +84,38 @@
   ],
   "diagnostic_items": [
     {
-      "id": "001.001.004.001.002.000-198",
-      "category": "黏貼型尿布",
+      "id": "09-JOHNSONS-001",
+      "category": "09 保健營養",
+      "name": "Johnson's 嬌生 溫和潤膚乳 0歲以上, 500ml, 3瓶",
+      "unit_label": "ml",
+      "default_qty": 1500,
+      "median_unit_price": 0.29,
+      "low_unit_price": 0.27,
+      "placeholder_price": 405
+    },
+    {
+      "id": "09-MUSTELA-001",
+      "category": "09 保健營養",
+      "name": "mustela 慕之恬廊 慕之幼 爽身潤膚乳, 300ml, 1瓶",
+      "unit_label": "ml",
+      "default_qty": 300,
+      "median_unit_price": 0.92,
+      "low_unit_price": 0.85,
+      "placeholder_price": 255
+    },
+    {
+      "id": "09-JOHNSONS-002",
+      "category": "09 保健營養",
+      "name": "Johnson's 嬌生 嬰兒牛奶純米潤膚乳, 500ml, 2瓶",
+      "unit_label": "ml",
+      "default_qty": 1000,
+      "median_unit_price": 0.3,
+      "low_unit_price": 0.28,
+      "placeholder_price": 280
+    },
+    {
+      "id": "01-PAMPERS-002",
+      "category": "01 尿布",
       "name": "Pampers 幫寶適 原廠公司貨 極上守護 一級幫黏貼型護膚尿布/紙尿褲, 198片, 小碼 (S)",
       "unit_label": "片",
       "default_qty": 198,
@@ -94,8 +124,8 @@
       "placeholder_price": 962
     },
     {
-      "id": "001.001.001.001.004.000-138",
-      "category": "黏貼型尿布",
+      "id": "01-PAMPERS-003",
+      "category": "01 尿布",
       "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 9~14kg, L, 138片",
       "unit_label": "片",
       "default_qty": 138,
@@ -104,8 +134,8 @@
       "placeholder_price": 1007
     },
     {
-      "id": "001.001.001.001.003.000-180",
-      "category": "黏貼型尿布",
+      "id": "01-PAMPERS-004",
+      "category": "01 尿布",
       "name": "Pampers 幫寶適 日本境內版 黏貼型紙尿褲/尿布, M, 180片",
       "unit_label": "片",
       "default_qty": 180,
@@ -114,174 +144,144 @@
       "placeholder_price": 1123
     },
     {
-      "id": "001.001.001.001.002.000-216",
-      "category": "黏貼型尿布",
-      "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 4~8kg, S, 216片",
-      "unit_label": "片",
-      "default_qty": 216,
-      "median_unit_price": 5.36,
-      "low_unit_price": 4.93,
-      "placeholder_price": 1065
-    },
-    {
-      "id": "001.001.003.002.009.000-88",
-      "category": "拉拉褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 17kg以上, 3XL, 88片",
-      "unit_label": "片",
-      "default_qty": 88,
-      "median_unit_price": 12.49,
-      "low_unit_price": 11.49,
-      "placeholder_price": 1011
-    },
-    {
-      "id": "001.001.003.002.006.000-104",
-      "category": "拉拉褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 15kg以上, 2XL, 104片",
-      "unit_label": "片",
-      "default_qty": 104,
-      "median_unit_price": 12.27,
-      "low_unit_price": 11.29,
-      "placeholder_price": 1174
-    },
-    {
-      "id": "001.001.003.002.005.000-152",
-      "category": "拉拉褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 12~17kg, XL, 152片",
-      "unit_label": "片",
-      "default_qty": 152,
-      "median_unit_price": 8.12,
-      "low_unit_price": 7.03,
-      "placeholder_price": 1069
-    },
-    {
-      "id": "001.001.003.002.004.000-168",
-      "category": "拉拉褲",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 9~14kg, L, 168片",
-      "unit_label": "片",
-      "default_qty": 168,
-      "median_unit_price": 7.13,
-      "low_unit_price": 6.54,
-      "placeholder_price": 1099
-    },
-    {
-      "id": "002.003.000.004.000.000-80x18",
-      "category": "濕紙巾",
+      "id": "02-HUGGIES-001",
+      "category": "02 濕紙巾",
       "name": "HUGGIES 好奇 純水嬰兒濕巾 加厚型 掀蓋式, 80張, 18包",
-      "unit_label": "10抽",
+      "unit_label": "張",
       "default_qty": 1440,
       "median_unit_price": 0.42,
       "low_unit_price": 0.39,
       "placeholder_price": 562
     },
     {
-      "id": "002.004.000.004.000.000-80x6",
-      "category": "濕紙巾",
+      "id": "02-JOHNSONS-001",
+      "category": "02 濕紙巾",
       "name": "Johnson's 嬌生 嬰兒純水潔膚柔濕巾 棉柔加厚型 掀蓋式, 80張, 6包",
-      "unit_label": "10抽",
+      "unit_label": "張",
       "default_qty": 480,
       "median_unit_price": 0.49,
       "low_unit_price": 0.45,
       "placeholder_price": 216
     },
     {
-      "id": "002.005.000.004.000.000-80x20",
-      "category": "濕紙巾",
-      "name": "JOYFUL NAPKIN 悅棉 純水柔濕巾 綠色 掀蓋式 180 x 140mm, 80張, 20包",
-      "unit_label": "10抽",
-      "default_qty": 1600,
-      "median_unit_price": 0.18,
-      "low_unit_price": 0.15,
-      "placeholder_price": 240
+      "id": "04-SIMBA-001",
+      "category": "04 洗衣清潔",
+      "name": "Simba 小獅王辛巴 蘊蜜鉑金PPSU寬口防脹氣奶瓶, 波藍色, 270ml, 1個",
+      "unit_label": "入",
+      "default_qty": 1,
+      "median_unit_price": 300.0,
+      "low_unit_price": 276.0,
+      "placeholder_price": 276
     },
     {
-      "id": "005.013.020.000.000.000-800x3",
-      "category": "成長奶粉",
+      "id": "04-SIMBA-002",
+      "category": "04 洗衣清潔",
+      "name": "Simba 小獅王辛巴 蘊蜜鉑金PPSU寬口防脹氣奶瓶 3個月以上全齡適用, 紫芙, 1個, 270ml",
+      "unit_label": "入",
+      "default_qty": 1,
+      "median_unit_price": 310.0,
+      "low_unit_price": 285.2,
+      "placeholder_price": 285
+    },
+    {
+      "id": "05-NESTLE-001",
+      "category": "05 奶瓶餐具/哺育用品",
       "name": "Nestle 雀巢 NAN 能恩全護 幼兒營養成長配方奶粉 3號 1~3歲, 800g, 3罐",
-      "unit_label": "100g",
+      "unit_label": "g",
       "default_qty": 2400,
       "median_unit_price": 1.41,
       "low_unit_price": 1.3,
       "placeholder_price": 3120
     },
     {
-      "id": "005.014.021.000.000.000-800x1",
-      "category": "成長奶粉",
+      "id": "05-MEIJI-001",
+      "category": "05 奶瓶餐具/哺育用品",
       "name": "meiji 明治 成長配方食品 1~3歲, 800g, 1罐",
-      "unit_label": "100g",
+      "unit_label": "g",
       "default_qty": 800,
       "median_unit_price": 0.61,
       "low_unit_price": 0.56,
       "placeholder_price": 448
     },
     {
-      "id": "005.014.021.000.000.000-28x20x1",
-      "category": "成長奶粉",
-      "name": "meiji 明治 樂樂Q貝 成長配方食品 1~3歲, 28g, 20袋, 1盒",
-      "unit_label": "100g",
-      "default_qty": 560,
-      "median_unit_price": 0.8,
-      "low_unit_price": 0.74,
-      "placeholder_price": 414
-    },
-    {
-      "id": "009.004.034.000.000.000-500x3",
-      "category": "清潔洗沐",
-      "name": "Johnson's 嬌生 溫和潤膚乳 0歲以上, 500ml, 3瓶",
-      "unit_label": "100ml",
-      "default_qty": 1500,
-      "median_unit_price": 0.29,
-      "low_unit_price": 0.27,
-      "placeholder_price": 405
-    },
-    {
-      "id": "006.018.033.000.000.000-70x1",
-      "category": "清潔洗沐",
+      "id": "06-CETAPHIL-001",
+      "category": "06 乳液護膚",
       "name": "Cetaphil 舒特膚 Baby 舒緩護膚膏 屁屁膏, 70g, 1條",
-      "unit_label": "100ml",
+      "unit_label": "G",
       "default_qty": 70,
       "median_unit_price": 2.27,
       "low_unit_price": 2.09,
       "placeholder_price": 146
     },
     {
-      "id": "006.019.045.000.000.000-200x1",
-      "category": "清潔洗沐",
+      "id": "06-SEBAMED-001",
+      "category": "06 乳液護膚",
       "name": "Baby sebamed 施巴 台灣公司貨 嬰兒護膚膏, 200g, 1條",
-      "unit_label": "100ml",
+      "unit_label": "G",
       "default_qty": 200,
       "median_unit_price": 2.04,
       "low_unit_price": 1.88,
       "placeholder_price": 376
     },
     {
-      "id": "001.001.001.003.005.000-144",
-      "category": "精選好物",
-      "name": "Pampers 幫寶適 日本境內版 極上守護巧虎晚安褲 12~17 公斤, XL, 144片",
-      "unit_label": "片",
-      "default_qty": 144,
-      "median_unit_price": 12.49,
-      "low_unit_price": 11.49,
-      "placeholder_price": 1655
+      "id": "07-JOHNSONS-001",
+      "category": "07 沐浴洗護",
+      "name": "Johnson's 嬌生 嬰兒溫和沐浴露, 750ml, 2瓶",
+      "unit_label": "ml",
+      "default_qty": 1500,
+      "median_unit_price": 0.19,
+      "low_unit_price": 0.17,
+      "placeholder_price": 255
     },
     {
-      "id": "001.001.001.003.004.000-168",
-      "category": "精選好物",
-      "name": "Pampers 幫寶適 日本境內版 極上守護巧虎晚安褲 9~14 公斤, L, 168片",
-      "unit_label": "片",
-      "default_qty": 168,
-      "median_unit_price": 10.95,
-      "low_unit_price": 10.07,
-      "placeholder_price": 1692
+      "id": "07-JOHNSONS-002",
+      "category": "07 沐浴洗護",
+      "name": "Johnson's 嬌生 嬰兒甜夢沐浴露 茉莉與百合溫和香氛, 750ml, 3瓶",
+      "unit_label": "ml",
+      "default_qty": 2250,
+      "median_unit_price": 0.19,
+      "low_unit_price": 0.17,
+      "placeholder_price": 382
     },
     {
-      "id": "002.007.000.004.000.000-80x10",
-      "category": "精選好物",
-      "name": "Bebeen 嬰兒溼紙巾 掀蓋式, 80張, 10包",
-      "unit_label": "片",
-      "default_qty": 800,
-      "median_unit_price": 0.54,
-      "low_unit_price": 0.5,
-      "placeholder_price": 400
+      "id": "08-JOHNSONS-001",
+      "category": "08 寶寶零食/副食品",
+      "name": "Johnson's 嬌生 嬰兒溫和洗髮露 洋甘菊淡雅香氛, 500ml, 2瓶",
+      "unit_label": "ml",
+      "default_qty": 1000,
+      "median_unit_price": 0.26,
+      "low_unit_price": 0.24,
+      "placeholder_price": 240
+    },
+    {
+      "id": "08-JOHNSONS-002",
+      "category": "08 寶寶零食/副食品",
+      "name": "Johnson's 嬌生 嬰兒活力亮澤洗髮露, 500ml, 1瓶",
+      "unit_label": "ml",
+      "default_qty": 500,
+      "median_unit_price": 0.32,
+      "low_unit_price": 0.29,
+      "placeholder_price": 145
+    },
+    {
+      "id": "10-ROAZE-001",
+      "category": "10 紗布巾/織品",
+      "name": "Roaze 柔仕 台灣製 乾濕兩用嬰兒紗布毛巾 舒適款 160張 4盒",
+      "unit_label": "張",
+      "default_qty": 640,
+      "median_unit_price": 0.91,
+      "low_unit_price": 0.8,
+      "placeholder_price": 512
+    },
+    {
+      "id": "10-ROAZE-002",
+      "category": "10 紗布巾/織品",
+      "name": "Roaze 柔仕 MIT 台灣製 乾濕兩用嬰兒紗布毛巾 口水巾 喝奶巾 口腔清潔紗布 纖柔款 20 x 20cm 80張 4盒",
+      "unit_label": "張",
+      "default_qty": 320,
+      "median_unit_price": 0.79,
+      "low_unit_price": 0.73,
+      "placeholder_price": 234
     }
   ],
   "articles": [
