@@ -142,29 +142,20 @@ body {
 
 .hero-mascots {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 10px 18px 6px;
+  padding: 12px 24px 8px;
   border-radius: 28px;
-  background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06) 72%, transparent 100%);
+  background: radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06) 72%, transparent 100%);
   align-self: center;
 }
 
 .hero-mascot {
-  height: 112px;
+  height: 124px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 8px 14px rgba(15, 35, 50, 0.22));
   transition: transform 0.22s ease;
-}
-
-.hero-mascot-otter {
-  transform: rotate(-3deg);
-}
-
-.hero-mascot-pony {
-  transform: rotate(3deg);
 }
 
 .hero-mascot:hover {
@@ -198,12 +189,11 @@ body {
 
   .hero-mascots {
     flex-shrink: 0;
-    gap: 12px;
-    padding: 16px 24px 10px;
+    padding: 16px 32px 12px;
   }
 
   .hero-mascot {
-    height: 168px;
+    height: 176px;
   }
 }
 
