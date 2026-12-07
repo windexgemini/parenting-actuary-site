@@ -408,7 +408,24 @@
     }
   }
 
+  const HERO_MASCOTS = [
+    { src: 'assets/mascot_otter.png', width: 151, height: 180 },
+    { src: 'assets/mascot_pony.png', width: 148, height: 180 },
+    { src: 'assets/mascot_seal.png', width: 169, height: 180 },
+    { src: 'assets/mascot_eevee.png', width: 140, height: 180 },
+  ];
+
+  function initHeroMascot() {
+    const img = document.getElementById('hero-mascot-img');
+    if (!img || !HERO_MASCOTS.length) return;
+    const chosen = HERO_MASCOTS[Math.floor(Math.random() * HERO_MASCOTS.length)];
+    img.src = chosen.src;
+    img.width = chosen.width;
+    img.height = chosen.height;
+  }
+
   async function init() {
+    initHeroMascot();
     initFloatingBar();
     bindEvents();
 
