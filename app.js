@@ -224,6 +224,18 @@
     return Math.min(max, Math.max(min, val));
   }
 
+  function computeAngleJitter(seedText, maxAbsDeg) {
+    // 決定性輕量雜湊（FNV-1a）：相同商品與價格維持一致角度，但加入微幅模糊空間防止逆推真實門檻
+    let h = 2166136261;
+    const str = String(seedText || '');
+    for (let i = 0; i < str.length; i += 1) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    const normalized = ((h >>> 0) % 10001) / 10000;
+    return (normalized * 2 - 1) * maxAbsDeg;
+  }
+
   function evaluateDiagnostic() {
     const item = state.selectedItem;
     const priceInput = document.getElementById('diag-price');
@@ -263,6 +275,7 @@
     const unitPrice = netPrice / normalizedQty;
     const lowThreshold = item.low_unit_price * 1.03;
     const formattedUnitPrice = formatNumber(unitPrice, 2);
+    const needleJitter = computeAngleJitter(`${item.id}|${formattedUnitPrice}`, 4);
 
     // 注意：診斷器依規範「不秀 %」，僅給出明確燈號與單價比較
     priceEl.innerHTML = `NT$ ${formattedUnitPrice} <span class="gauge-price-unit">/ ${item.unit_label}</span>`;
@@ -272,7 +285,7 @@
     if (unitPrice <= lowThreshold) {
       resultBox.classList.add('is-green');
       const ratio = lowThreshold > 0 ? (lowThreshold - unitPrice) / lowThreshold : 0;
-      setNeedleAngle(clamp(-42 - ratio * 60, -68, -36));
+      setNeedleAngle(clamp(-42 - ratio * 60 + needleJitter, -68, -36));
       statusLabel = '🟢 可以買｜已達近期低點';
       badgeEl.textContent = statusLabel;
       noteEl.textContent = '這個價格已經來到近期漂亮區間，有需要可以直接入手或囤箱。';
@@ -280,14 +293,14 @@
       resultBox.classList.add('is-yellow');
       const span = Math.max(0.01, item.median_unit_price - lowThreshold);
       const pos = (unitPrice - lowThreshold) / span;
-      setNeedleAngle(clamp(-14 + pos * 28, -16, 16));
+      setNeedleAngle(clamp(-14 + pos * 28 + needleJitter, -16, 16));
       statusLabel = '🟡 再看看｜落在平常合理區間';
       badgeEl.textContent = statusLabel;
       noteEl.textContent = '這價格跟平常電商售價差不多，家裡急用再買應急即可，不建議大量囤箱。';
     } else {
       resultBox.classList.add('is-red');
       const over = item.median_unit_price > 0 ? (unitPrice - item.median_unit_price) / item.median_unit_price : 0.2;
-      setNeedleAngle(clamp(36 + over * 80, 36, 68));
+      setNeedleAngle(clamp(36 + over * 80 + needleJitter, 36, 68));
       statusLabel = '🔴 不要買｜高於平常售價';
       badgeEl.textContent = statusLabel;
       noteEl.textContent = '目前賣場價格偏貴，先忍住別結帳，進群等下次降到 🟢 好價再出手更省錢！';
