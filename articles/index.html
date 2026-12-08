@@ -71,6 +71,7 @@
     </div>
   </footer>
 
+  <script src="../ga4.js"></script>
   <script>
     (async function () {
       try {
@@ -78,9 +79,20 @@
         if (!res.ok) return;
         const data = await res.json();
 
+        if (typeof window.initActuaryGA4 === 'function') {
+          window.initActuaryGA4(data.ga4_id);
+        }
+
         const openchatBtn = document.getElementById('articles-openchat-btn');
-        if (openchatBtn && data.links && data.links.openchat) {
-          openchatBtn.href = data.links.openchat;
+        if (openchatBtn) {
+          if (data.links && data.links.openchat) {
+            openchatBtn.href = data.links.openchat;
+          }
+          openchatBtn.addEventListener('click', () => {
+            if (typeof window.trackActuaryEvent === 'function') {
+              window.trackActuaryEvent('click_openchat_cta', { source: 'articles_index' });
+            }
+          });
         }
 
         const list = document.getElementById('articles-list');
@@ -98,6 +110,14 @@
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
           }
+          a.addEventListener('click', () => {
+            if (typeof window.trackActuaryEvent === 'function') {
+              window.trackActuaryEvent('click_article_card', {
+                article_title: art.title || '',
+                article_url: art.url || '',
+              });
+            }
+          });
           a.innerHTML = `
             <div>
               <span class="article-tag">${art.tag || '選品評測'}</span>

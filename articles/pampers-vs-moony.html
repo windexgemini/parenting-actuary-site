@@ -191,15 +191,28 @@
     </div>
   </footer>
 
+  <script src="../ga4.js"></script>
   <script>
     (async function () {
       try {
         const res = await fetch('../data.json', { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
+
+        if (typeof window.initActuaryGA4 === 'function') {
+          window.initActuaryGA4(data.ga4_id);
+        }
+
         const btn = document.getElementById('article-openchat-btn');
-        if (btn && data.links && data.links.openchat) {
-          btn.href = data.links.openchat;
+        if (btn) {
+          if (data.links && data.links.openchat) {
+            btn.href = data.links.openchat;
+          }
+          btn.addEventListener('click', () => {
+            if (typeof window.trackActuaryEvent === 'function') {
+              window.trackActuaryEvent('click_openchat_cta', { source: 'article_pampers_vs_moony' });
+            }
+          });
         }
       } catch (err) {
         console.error(err);
