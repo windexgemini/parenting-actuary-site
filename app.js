@@ -8,10 +8,20 @@
     lastResultText: '',
     highlightedIndex: -1,
     listboxOpen: false,
+    justSelectedAt: 0,
   };
 
   function stripCategoryCode(cat) {
     return String(cat || '').replace(/^\d{2}\s+/, '').trim();
+  }
+
+  function formatNormalRange(item) {
+    if (!item) return '-';
+    if (typeof item.normal_low_price === 'number' && typeof item.normal_high_price === 'number') {
+      return `$${formatNumber(item.normal_low_price, 2)}～$${formatNumber(item.normal_high_price, 2)}`;
+    }
+    const base = Number(item.median_unit_price) || 0;
+    return `$${formatNumber(base * 0.96, 2)}～$${formatNumber(base * 1.03, 2)}`;
   }
 
   function formatNumber(num, decimals) {
@@ -229,10 +239,13 @@
         li.appendChild(catSpan);
       }
 
-      li.addEventListener('mousedown', (e) => {
+      li.addEventListener('click', (e) => {
         e.preventDefault();
+        e.stopPropagation();
+        state.justSelectedAt = Date.now();
         selectItem(item);
         closeDiagListbox(true);
+        searchInput.blur();
         trackEvent('select_diagnostic_item', { item_id: item.id, item_name: item.name });
       });
 
@@ -360,12 +373,14 @@
 
     resultBox.classList.remove('is-idle', 'is-green', 'is-yellow', 'is-red');
 
+    const normalRangeText = formatNormalRange(item);
+
     if (Number.isNaN(rawPrice) || rawPrice <= 0 || Number.isNaN(rawQty) || rawQty <= 0) {
       resultBox.classList.add('is-idle');
       setNeedleAngle(0);
       priceEl.innerHTML = `NT$ -- <span class="gauge-price-unit">/ ${item.unit_label}</span>`;
       badgeEl.textContent = '等待輸入價格';
-      mathEl.textContent = `目前對照基準：${item.name}（平常約 $${formatNumber(item.median_unit_price, 2)} / ${item.unit_label}）`;
+      mathEl.textContent = `目前對照基準：${item.name}（平常約 ${normalRangeText} / ${item.unit_label}）`;
       noteEl.textContent = '填好左邊的賣場價格與數量，3 秒就知道現在是好價還是買貴！';
       state.lastResultText = '';
       if (copyBtn) copyBtn.hidden = true;
@@ -377,17 +392,17 @@
     const unitPrice = netPrice / normalizedQty;
     const lowThreshold = item.low_unit_price * 1.03;
     const formattedUnitPrice = formatNumber(unitPrice, 2);
-    const needleJitter = computeAngleJitter(`${item.id}|${formattedUnitPrice}`, 4);
+    const needleJitter = computeAngleJitter(`${item.id}|${formattedUnitPrice}`, 2);
 
     // 注意：診斷器依規範「不秀 %」，僅給出明確燈號與單價比較
     priceEl.innerHTML = `NT$ ${formattedUnitPrice} <span class="gauge-price-unit">/ ${item.unit_label}</span>`;
-    mathEl.textContent = `平常約 $${formatNumber(item.median_unit_price, 2)} / ${item.unit_label}`;
+    mathEl.textContent = `平常約 ${normalRangeText} / ${item.unit_label}`;
 
     let statusLabel = '';
     if (unitPrice <= lowThreshold) {
       resultBox.classList.add('is-green');
       const ratio = lowThreshold > 0 ? (lowThreshold - unitPrice) / lowThreshold : 0;
-      setNeedleAngle(clamp(-42 - ratio * 60 + needleJitter, -68, -36));
+      setNeedleAngle(clamp(-24 - ratio * 50 + needleJitter, -72, -23));
       statusLabel = '🟢 可以買｜已達近期低點';
       badgeEl.textContent = statusLabel;
       noteEl.textContent = '這個價格已經來到近期漂亮區間，有需要可以直接入手或囤箱。';
@@ -402,7 +417,7 @@
     } else {
       resultBox.classList.add('is-red');
       const over = item.median_unit_price > 0 ? (unitPrice - item.median_unit_price) / item.median_unit_price : 0.2;
-      setNeedleAngle(clamp(36 + over * 80 + needleJitter, 36, 68));
+      setNeedleAngle(clamp(24 + over * 60 + needleJitter, 23, 72));
       statusLabel = '🔴 不要買｜高於平常售價';
       badgeEl.textContent = statusLabel;
       noteEl.textContent = '目前賣場價格偏貴，先忍住別結帳，進群等下次降到 🟢 好價再出手更省錢！';
@@ -410,7 +425,7 @@
 
     state.lastResultText =
       `【育兒精算師查價結果】${item.name}\n` +
-      `實算單價：NT$ ${formattedUnitPrice} / ${item.unit_label}（平常約 $${formatNumber(item.median_unit_price, 2)}）\n` +
+      `實算單價：NT$ ${formattedUnitPrice} / ${item.unit_label}（平常約 ${normalRangeText}）\n` +
       `判斷：${statusLabel}\n` +
       `我也用這個 3 秒查價：${window.location.href.split('#')[0]}`;
 
@@ -481,11 +496,13 @@
 
     if (searchInput) {
       searchInput.addEventListener('focus', () => {
+        if (Date.now() - state.justSelectedAt < 350) return;
         openDiagListbox(true);
         searchInput.select();
       });
 
       searchInput.addEventListener('click', () => {
+        if (Date.now() - state.justSelectedAt < 350) return;
         if (!state.listboxOpen) {
           openDiagListbox(true);
           searchInput.select();
