@@ -6,7 +6,13 @@
     activeCategory: '全部',
     selectedItem: null,
     lastResultText: '',
+    highlightedIndex: -1,
+    listboxOpen: false,
   };
+
+  function stripCategoryCode(cat) {
+    return String(cat || '').replace(/^\d{2}\s+/, '').trim();
+  }
 
   function formatNumber(num, decimals) {
     if (typeof num !== 'number' || Number.isNaN(num)) return '-';
@@ -138,7 +144,7 @@
     const tabsContainer = document.getElementById('cat-tabs');
     if (!tabsContainer) return;
 
-    const categories = ['全部', ...new Set(items.map((item) => item.category))];
+    const categories = ['全部', ...new Set(items.map((item) => stripCategoryCode(item.category)).filter(Boolean))];
     tabsContainer.innerHTML = '';
 
     categories.forEach((cat) => {
@@ -157,24 +163,118 @@
     });
   }
 
-  function populateItemSelect(items) {
-    const select = document.getElementById('diag-item');
-    if (!select) return;
+  function getCategoryFilteredItems(items) {
+    if (state.activeCategory === '全部') return items;
+    return items.filter((item) => stripCategoryCode(item.category) === state.activeCategory);
+  }
 
-    const filtered = state.activeCategory === '全部'
-      ? items
-      : items.filter((item) => item.category === state.activeCategory);
+  function filterDiagnosticItems(items, query) {
+    const base = getCategoryFilteredItems(items);
+    const tokens = String(query || '')
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (tokens.length === 0) return base;
 
-    select.innerHTML = '';
-    filtered.forEach((item) => {
-      const opt = document.createElement('option');
-      opt.value = item.id;
-      opt.textContent = `[${item.category}] ${item.name}`;
-      select.appendChild(opt);
+    return base.filter((item) => {
+      const haystack = `${item.name || ''} ${stripCategoryCode(item.category)}`.toLowerCase();
+      return tokens.every((tok) => haystack.includes(tok));
     });
+  }
 
+  function renderDiagListbox(items, query) {
+    const listbox = document.getElementById('diag-listbox');
+    const searchInput = document.getElementById('diag-search');
+    if (!listbox || !searchInput) return;
+
+    const matches = filterDiagnosticItems(items, query);
+    listbox.innerHTML = '';
+
+    if (matches.length === 0) {
+      const empty = document.createElement('li');
+      empty.className = 'diag-empty';
+      empty.textContent = '找不到符合的品項，試著換個關鍵字或切換「全部」分類';
+      listbox.appendChild(empty);
+      state.highlightedIndex = -1;
+      return;
+    }
+
+    if (state.highlightedIndex >= matches.length) {
+      state.highlightedIndex = 0;
+    }
+
+    matches.forEach((item, idx) => {
+      const li = document.createElement('li');
+      li.className = 'diag-option';
+      if (state.selectedItem && state.selectedItem.id === item.id) {
+        li.classList.add('is-selected');
+      }
+      if (idx === state.highlightedIndex) {
+        li.classList.add('is-highlighted');
+      }
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', state.selectedItem && state.selectedItem.id === item.id ? 'true' : 'false');
+      li.dataset.itemId = item.id;
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'diag-option-name';
+      nameSpan.textContent = item.name;
+      li.appendChild(nameSpan);
+
+      if (state.activeCategory === '全部') {
+        const catSpan = document.createElement('span');
+        catSpan.className = 'diag-option-cat';
+        catSpan.textContent = stripCategoryCode(item.category);
+        li.appendChild(catSpan);
+      }
+
+      li.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        selectItem(item);
+        closeDiagListbox(true);
+        trackEvent('select_diagnostic_item', { item_id: item.id, item_name: item.name });
+      });
+
+      listbox.appendChild(li);
+    });
+  }
+
+  function openDiagListbox(showAllInCategory) {
+    const listbox = document.getElementById('diag-listbox');
+    const searchInput = document.getElementById('diag-search');
+    if (!listbox || !searchInput) return;
+
+    const items = (state.data && state.data.diagnostic_items) || [];
+    const query = showAllInCategory ? '' : searchInput.value;
+    state.listboxOpen = true;
+    state.highlightedIndex = -1;
+    listbox.hidden = false;
+    searchInput.setAttribute('aria-expanded', 'true');
+    renderDiagListbox(items, query);
+  }
+
+  function closeDiagListbox(restoreSelectedText) {
+    const listbox = document.getElementById('diag-listbox');
+    const searchInput = document.getElementById('diag-search');
+    if (!listbox || !searchInput) return;
+
+    state.listboxOpen = false;
+    state.highlightedIndex = -1;
+    listbox.hidden = true;
+    searchInput.setAttribute('aria-expanded', 'false');
+    if (restoreSelectedText && state.selectedItem) {
+      searchInput.value = state.selectedItem.name;
+    }
+  }
+
+  function populateItemSelect(items) {
+    const filtered = getCategoryFilteredItems(items);
     if (filtered.length > 0) {
       selectItem(filtered[0]);
+    }
+    if (state.listboxOpen) {
+      renderDiagListbox(items, '');
     }
   }
 
@@ -199,11 +299,13 @@
   function selectItem(item) {
     state.selectedItem = item;
     const cfg = getInputConfig(item);
+    const searchInput = document.getElementById('diag-search');
     const qtyTitle = document.getElementById('diag-qty-title');
     const unitLabel = document.getElementById('diag-unit-label');
     const qtyInput = document.getElementById('diag-qty');
     const priceInput = document.getElementById('diag-price');
 
+    if (searchInput) searchInput.value = item.name;
     if (qtyTitle) qtyTitle.textContent = cfg.title;
     if (unitLabel) unitLabel.textContent = cfg.unitInput;
     if (qtyInput) qtyInput.value = cfg.defaultInput;
@@ -369,22 +471,89 @@
   }
 
   function bindEvents() {
-    const select = document.getElementById('diag-item');
+    const combobox = document.getElementById('diag-combobox');
+    const searchInput = document.getElementById('diag-search');
+    const toggleBtn = document.getElementById('diag-search-toggle');
     const priceInput = document.getElementById('diag-price');
     const qtyInput = document.getElementById('diag-qty');
     const couponInput = document.getElementById('diag-coupon');
     const copyBtn = document.getElementById('copy-diag-btn');
 
-    if (select) {
-      select.addEventListener('change', () => {
+    if (searchInput) {
+      searchInput.addEventListener('focus', () => {
+        openDiagListbox(true);
+        searchInput.select();
+      });
+
+      searchInput.addEventListener('click', () => {
+        if (!state.listboxOpen) {
+          openDiagListbox(true);
+          searchInput.select();
+        }
+      });
+
+      searchInput.addEventListener('input', () => {
         const items = (state.data && state.data.diagnostic_items) || [];
-        const found = items.find((item) => item.id === select.value);
-        if (found) {
-          selectItem(found);
-          trackEvent('select_diagnostic_item', { item_id: found.id, item_name: found.name });
+        if (!state.listboxOpen) {
+          state.listboxOpen = true;
+          const listbox = document.getElementById('diag-listbox');
+          if (listbox) listbox.hidden = false;
+          searchInput.setAttribute('aria-expanded', 'true');
+        }
+        state.highlightedIndex = 0;
+        renderDiagListbox(items, searchInput.value);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        const items = (state.data && state.data.diagnostic_items) || [];
+        const isFresh = state.selectedItem && searchInput.value === state.selectedItem.name;
+        const matches = filterDiagnosticItems(items, isFresh ? '' : searchInput.value);
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!state.listboxOpen) {
+            openDiagListbox(isFresh);
+          } else if (matches.length > 0) {
+            state.highlightedIndex = (state.highlightedIndex + 1) % matches.length;
+            renderDiagListbox(items, isFresh ? '' : searchInput.value);
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (state.listboxOpen && matches.length > 0) {
+            state.highlightedIndex = (state.highlightedIndex - 1 + matches.length) % matches.length;
+            renderDiagListbox(items, isFresh ? '' : searchInput.value);
+          }
+        } else if (e.key === 'Enter') {
+          if (state.listboxOpen && matches.length > 0) {
+            e.preventDefault();
+            const pick = matches[Math.max(0, state.highlightedIndex)] || matches[0];
+            selectItem(pick);
+            closeDiagListbox(true);
+            trackEvent('select_diagnostic_item', { item_id: pick.id, item_name: pick.name });
+          }
+        } else if (e.key === 'Escape') {
+          closeDiagListbox(true);
+          searchInput.blur();
         }
       });
     }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        if (state.listboxOpen) {
+          closeDiagListbox(true);
+        } else {
+          openDiagListbox(true);
+          if (searchInput) searchInput.focus();
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (state.listboxOpen && combobox && !combobox.contains(e.target)) {
+        closeDiagListbox(true);
+      }
+    });
 
     [priceInput, qtyInput, couponInput].forEach((input) => {
       if (input) input.addEventListener('input', evaluateDiagnostic);

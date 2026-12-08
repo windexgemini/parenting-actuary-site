@@ -88,8 +88,24 @@
           <div class="diag-grid">
             <form id="diag-form" novalidate>
               <div class="form-group">
-                <label for="diag-item">選擇常買品項</label>
-                <select id="diag-item" class="form-control"></select>
+                <label for="diag-search">搜尋或選擇常買品項</label>
+                <div class="diag-combobox" id="diag-combobox">
+                  <div class="diag-search-wrap">
+                    <input
+                      id="diag-search"
+                      type="search"
+                      class="form-control diag-search-input"
+                      placeholder="輸入品牌、型號或尺碼（例：能恩、一級幫、L）"
+                      autocomplete="off"
+                      role="combobox"
+                      aria-expanded="false"
+                      aria-controls="diag-listbox"
+                      aria-autocomplete="list"
+                    >
+                    <button type="button" id="diag-search-toggle" class="diag-search-toggle" aria-label="展開或收合品項清單" title="展開品項清單">▾</button>
+                  </div>
+                  <ul id="diag-listbox" class="diag-listbox" role="listbox" hidden></ul>
+                </div>
               </div>
 
               <div class="row-2col" style="margin-top: 14px;">
