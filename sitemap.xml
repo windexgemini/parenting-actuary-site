@@ -8,8 +8,14 @@
   </url>
   <url>
     <loc>https://windexgemini.github.io/parenting-actuary-site/articles/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://windexgemini.github.io/parenting-actuary-site/articles/joie-ipivot-360-vs-stages.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
