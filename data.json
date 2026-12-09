@@ -34,6 +34,18 @@
       "date": "12/08"
     },
     {
+      "badge": "🟢🟢 趕快買",
+      "category": "奶粉",
+      "name": "Fernleaf 豐力富 Nature+ 金護幼兒成長奶粉 1~3歲, 1.5kg, 1罐",
+      "median_unit_price": 0.46,
+      "captured_unit_price": 0.38,
+      "captured_total_price": 576,
+      "unit_label": "g",
+      "save_pct": 17,
+      "platform": "酷澎官方直營",
+      "date": "12/09"
+    },
+    {
       "badge": "🟢 可以買",
       "category": "尿布",
       "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 6~11kg, M, 200片",
@@ -48,14 +60,14 @@
     {
       "badge": "🟢 可以買",
       "category": "沐浴洗護",
-      "name": "Johnson's 嬌生 嬰兒活力清新沐浴露, 750ml, 2瓶",
-      "median_unit_price": 0.21,
-      "captured_unit_price": 0.14,
-      "captured_total_price": 214,
+      "name": "nac nac 寶寶保濕牛奶燕麥沐浴乳 500ml 2瓶",
+      "median_unit_price": 0.39,
+      "captured_unit_price": 0.29,
+      "captured_total_price": 294,
       "unit_label": "ml",
-      "save_pct": 33,
+      "save_pct": 26,
       "platform": "酷澎官方直營",
-      "date": "12/04"
+      "date": "12/09"
     },
     {
       "badge": "🟢 可以買",
@@ -68,25 +80,13 @@
       "save_pct": 25,
       "platform": "酷澎官方直營",
       "date": "12/06"
-    },
-    {
-      "badge": "🟢 可以買",
-      "category": "奶粉",
-      "name": "Fernleaf 豐力富 Nature 全護幼兒成長奶粉 3號 1~3歲, 1.5kg, 1罐",
-      "median_unit_price": 0.43,
-      "captured_unit_price": 0.33,
-      "captured_total_price": 488,
-      "unit_label": "g",
-      "save_pct": 23,
-      "platform": "酷澎官方直營",
-      "date": "12/05"
     }
   ],
   "diagnostic_items": [
     {
       "id": "01-HUGGIES-001",
       "category": "尿布",
-      "name": "好奇 小森林嬰兒黏貼型尿布 5kg以下 30835 NB",
+      "name": "好奇 小森林嬰兒黏貼型尿布 NB",
       "unit_label": "片",
       "default_qty": 64,
       "normal_low_price": 4.76,
@@ -516,6 +516,42 @@
       "placeholder_price": 990
     },
     {
+      "id": "02-BEBEEN-004",
+      "category": "濕紙巾",
+      "name": "Bebeen Light Baby 嬰兒溼紙巾 掀蓋式",
+      "unit_label": "張",
+      "default_qty": 1000,
+      "normal_low_price": 0.29,
+      "normal_high_price": 0.32,
+      "median_unit_price": 0.31,
+      "low_unit_price": 0.29,
+      "placeholder_price": 290
+    },
+    {
+      "id": "02-BEBEEN-002",
+      "category": "濕紙巾",
+      "name": "Bebeen Original Plus 嬰兒溼紙巾 掀蓋式",
+      "unit_label": "張",
+      "default_qty": 1000,
+      "normal_low_price": 0.32,
+      "normal_high_price": 0.35,
+      "median_unit_price": 0.34,
+      "low_unit_price": 0.31,
+      "placeholder_price": 310
+    },
+    {
+      "id": "02-BEBEEN-001",
+      "category": "濕紙巾",
+      "name": "Bebeen 嬰兒溼紙巾 掀蓋式",
+      "unit_label": "張",
+      "default_qty": 800,
+      "normal_low_price": 0.52,
+      "normal_high_price": 0.56,
+      "median_unit_price": 0.54,
+      "low_unit_price": 0.5,
+      "placeholder_price": 400
+    },
+    {
       "id": "02-BEBEEN-003",
       "category": "濕紙巾",
       "name": "Bebeen 掀蓋式兒童適用濕紙巾",
@@ -530,7 +566,7 @@
     {
       "id": "02-BEBEEN-005",
       "category": "濕紙巾",
-      "name": "Bebeen 高級壓花低刺激嬰兒濕巾蓋型",
+      "name": "Bebeen 高級壓花 嬰兒溼紙巾 掀蓋式",
       "unit_label": "張",
       "default_qty": 700,
       "normal_low_price": 0.6,
@@ -538,6 +574,18 @@
       "median_unit_price": 0.62,
       "low_unit_price": 0.58,
       "placeholder_price": 406
+    },
+    {
+      "id": "02-COMET-002",
+      "category": "濕紙巾",
+      "name": "comet Original 嬰兒用濕紙巾 掀蓋式 加厚型",
+      "unit_label": "張",
+      "default_qty": 1000,
+      "normal_low_price": 0.26,
+      "normal_high_price": 0.28,
+      "median_unit_price": 0.27,
+      "low_unit_price": 0.25,
+      "placeholder_price": 250
     },
     {
       "id": "02-COMET-003",
@@ -566,7 +614,7 @@
     {
       "id": "02-COMET-001",
       "category": "濕紙巾",
-      "name": "comet Wipes 寶寶濕紙巾 掀蓋式 加厚型",
+      "name": "comet Wipes 嬰兒溼紙巾 掀蓋式 加厚型",
       "unit_label": "張",
       "default_qty": 1000,
       "normal_low_price": 0.31,
@@ -600,18 +648,6 @@
       "placeholder_price": 216
     },
     {
-      "id": "02-BEBEEN-001",
-      "category": "濕紙巾",
-      "name": "嬰兒溼紙巾 掀蓋式",
-      "unit_label": "張",
-      "default_qty": 800,
-      "normal_low_price": 0.52,
-      "normal_high_price": 0.56,
-      "median_unit_price": 0.54,
-      "low_unit_price": 0.5,
-      "placeholder_price": 400
-    },
-    {
       "id": "02-JOYFUL-001",
       "category": "濕紙巾",
       "name": "悅棉 純水柔濕巾 綠色 掀蓋式 180 x 140mm",
@@ -622,42 +658,6 @@
       "median_unit_price": 0.18,
       "low_unit_price": 0.15,
       "placeholder_price": 240
-    },
-    {
-      "id": "02-BEBEEN-004",
-      "category": "濕紙巾",
-      "name": "掀蓋式嬰兒濕巾",
-      "unit_label": "張",
-      "default_qty": 1000,
-      "normal_low_price": 0.29,
-      "normal_high_price": 0.32,
-      "median_unit_price": 0.31,
-      "low_unit_price": 0.29,
-      "placeholder_price": 290
-    },
-    {
-      "id": "02-BEBEEN-002",
-      "category": "濕紙巾",
-      "name": "濕紙巾 掀蓋式",
-      "unit_label": "張",
-      "default_qty": 1000,
-      "normal_low_price": 0.32,
-      "normal_high_price": 0.35,
-      "median_unit_price": 0.34,
-      "low_unit_price": 0.31,
-      "placeholder_price": 310
-    },
-    {
-      "id": "02-COMET-002",
-      "category": "濕紙巾",
-      "name": "濕紙巾 掀蓋式 加厚型",
-      "unit_label": "張",
-      "default_qty": 1000,
-      "normal_low_price": 0.26,
-      "normal_high_price": 0.28,
-      "median_unit_price": 0.27,
-      "low_unit_price": 0.25,
-      "placeholder_price": 250
     },
     {
       "id": "02-FELIX-001",
@@ -674,19 +674,19 @@
     {
       "id": "03-SIMILAC-001",
       "category": "奶粉",
-      "name": "亞培 Similac 心美力 HMO 3號 成長配方奶粉",
+      "name": "亞培 Similac 心美力 HMO 3號奶粉",
       "unit_label": "g",
       "default_qty": 800,
       "normal_low_price": 0.77,
       "normal_high_price": 0.82,
       "median_unit_price": 0.81,
-      "low_unit_price": 0.75,
-      "placeholder_price": 600
+      "low_unit_price": 0.74,
+      "placeholder_price": 592
     },
     {
       "id": "03-SIMILAC-002",
       "category": "奶粉",
-      "name": "亞培 Similac 心美力 HMO 親護部分水解乳清蛋白 3號奶粉",
+      "name": "亞培 Similac 心美力 HMO 部分水解乳清蛋白 3號奶粉",
       "unit_label": "g",
       "default_qty": 820,
       "normal_low_price": 0.92,
@@ -698,7 +698,7 @@
     {
       "id": "03-UNIKID-001",
       "category": "奶粉",
-      "name": "佑爾康 金貝親 OPO Premium 幼兒成長配方 奶粉 3號奶粉",
+      "name": "佑爾康 金貝親 3號奶粉",
       "unit_label": "g",
       "default_qty": 850,
       "normal_low_price": 0.8,
@@ -710,7 +710,7 @@
     {
       "id": "03-UNIKID-002",
       "category": "奶粉",
-      "name": "佑爾康 金貝親 幼兒成長羊奶 OPO Premium 3號奶粉",
+      "name": "佑爾康 金貝親 羊奶 3號奶粉",
       "unit_label": "g",
       "default_qty": 800,
       "normal_low_price": 1.19,
@@ -722,7 +722,7 @@
     {
       "id": "03-WYETH-008",
       "category": "奶粉",
-      "name": "啟賦 幼兒成長專用 HMO 3號奶粉",
+      "name": "啟賦  HMO 3號奶粉",
       "unit_label": "g",
       "default_qty": 800,
       "normal_low_price": 1.88,
@@ -734,14 +734,14 @@
     {
       "id": "03-WYETH-009",
       "category": "奶粉",
-      "name": "啟賦 水解幼兒成長專用 3號奶粉",
+      "name": "啟賦 水解 3號奶粉",
       "unit_label": "g",
       "default_qty": 800,
       "normal_low_price": 2.03,
       "normal_high_price": 2.15,
       "median_unit_price": 2.08,
-      "low_unit_price": 1.92,
-      "placeholder_price": 1536
+      "low_unit_price": 1.89,
+      "placeholder_price": 1512
     },
     {
       "id": "03-WYETH-010",
@@ -756,21 +756,9 @@
       "placeholder_price": 1400
     },
     {
-      "id": "03-WYETH-005",
-      "category": "奶粉",
-      "name": "惠氏 S-26 再升級版 金幼兒樂幼兒成長配方 S-HMO 奶粉 3號奶粉",
-      "unit_label": "g",
-      "default_qty": 1600,
-      "normal_low_price": 0.68,
-      "normal_high_price": 0.72,
-      "median_unit_price": 0.69,
-      "low_unit_price": 0.65,
-      "placeholder_price": 1040
-    },
-    {
       "id": "03-WYETH-002",
       "category": "奶粉",
-      "name": "惠氏 S-26 惠兒樂幼兒 再升級版 3號奶粉",
+      "name": "惠氏 S-26 惠兒樂幼兒 3號奶粉",
       "unit_label": "g",
       "default_qty": 850,
       "normal_low_price": 0.78,
@@ -782,7 +770,7 @@
     {
       "id": "03-WYETH-004",
       "category": "奶粉",
-      "name": "惠氏 S-26 敏兒樂幼兒 新升級 3號奶粉",
+      "name": "惠氏 S-26 敏兒樂幼兒 3號奶粉",
       "unit_label": "g",
       "default_qty": 800,
       "normal_low_price": 0.97,
@@ -794,7 +782,7 @@
     {
       "id": "03-WYETH-003",
       "category": "奶粉",
-      "name": "惠氏 S-26 資兒樂幼兒 再升級版 3號奶粉",
+      "name": "惠氏 S-26 資兒樂幼兒 3號奶粉",
       "unit_label": "g",
       "default_qty": 850,
       "normal_low_price": 0.79,
@@ -806,7 +794,7 @@
     {
       "id": "03-WYETH-001",
       "category": "奶粉",
-      "name": "惠氏 S-26 金幼兒樂幼兒成長配方 S-HMO 再升級版奶粉 3號奶粉",
+      "name": "惠氏 S-26 金幼兒樂 S-HMO  3號奶粉",
       "unit_label": "g",
       "default_qty": 850,
       "normal_low_price": 0.73,
@@ -814,6 +802,30 @@
       "median_unit_price": 0.76,
       "low_unit_price": 0.7,
       "placeholder_price": 595
+    },
+    {
+      "id": "03-WYETH-005",
+      "category": "奶粉",
+      "name": "惠氏 S-26 金幼兒樂 S-HMO 3號奶粉",
+      "unit_label": "g",
+      "default_qty": 1600,
+      "normal_low_price": 0.68,
+      "normal_high_price": 0.72,
+      "median_unit_price": 0.69,
+      "low_unit_price": 0.65,
+      "placeholder_price": 1040
+    },
+    {
+      "id": "03-WYETH-007",
+      "category": "奶粉",
+      "name": "惠氏 S-26 鉑臻 3號奶粉 3號",
+      "unit_label": "g",
+      "default_qty": 800,
+      "normal_low_price": 0.95,
+      "normal_high_price": 1.01,
+      "median_unit_price": 0.97,
+      "low_unit_price": 0.9,
+      "placeholder_price": 720
     },
     {
       "id": "03-WYETH-006",
@@ -824,25 +836,13 @@
       "normal_low_price": 1.05,
       "normal_high_price": 1.14,
       "median_unit_price": 1.09,
-      "low_unit_price": 1.0,
-      "placeholder_price": 800
-    },
-    {
-      "id": "03-WYETH-007",
-      "category": "奶粉",
-      "name": "惠氏 S-26 鉑臻 幼兒成長配方奶粉 3號",
-      "unit_label": "g",
-      "default_qty": 800,
-      "normal_low_price": 0.95,
-      "normal_high_price": 1.01,
-      "median_unit_price": 0.97,
-      "low_unit_price": 0.9,
-      "placeholder_price": 720
+      "low_unit_price": 0.99,
+      "placeholder_price": 792
     },
     {
       "id": "03-MEIJI-001",
       "category": "奶粉",
-      "name": "明治 成長配方奶粉 1~3歲",
+      "name": "明治 3號奶粉",
       "unit_label": "g",
       "default_qty": 800,
       "normal_low_price": 0.58,
@@ -854,7 +854,7 @@
     {
       "id": "03-MEIJI-003",
       "category": "奶粉",
-      "name": "明治 樂樂Q貝 成長配方奶粉 1~3歲 20袋",
+      "name": "明治 樂樂Q貝 3號奶粉",
       "unit_label": "g",
       "default_qty": 560,
       "normal_low_price": 0.77,
@@ -878,19 +878,19 @@
     {
       "id": "03-MEADJOHNSON-002",
       "category": "奶粉",
-      "name": "美強生 智睿幼兒成長配方奶粉 3號",
+      "name": "美強生 智睿 3號奶粉",
       "unit_label": "g",
       "default_qty": 2550,
       "normal_low_price": 0.75,
       "normal_high_price": 0.82,
       "median_unit_price": 0.8,
-      "low_unit_price": 0.73,
-      "placeholder_price": 1862
+      "low_unit_price": 0.72,
+      "placeholder_price": 1836
     },
     {
       "id": "03-FERNLEAF-002",
       "category": "奶粉",
-      "name": "豐力富 + 金護幼兒成長奶粉 1~3歲",
+      "name": "豐力富 + 金護幼兒成長奶粉 3號奶粉",
       "unit_label": "g",
       "default_qty": 1500,
       "normal_low_price": 0.44,
@@ -944,8 +944,8 @@
       "normal_low_price": 0.95,
       "normal_high_price": 1.01,
       "median_unit_price": 0.98,
-      "low_unit_price": 0.92,
-      "placeholder_price": 736
+      "low_unit_price": 0.91,
+      "placeholder_price": 728
     },
     {
       "id": "03-NESTLE-001",
@@ -974,19 +974,19 @@
     {
       "id": "03-NESTLE-002",
       "category": "奶粉",
-      "name": "雀巢 能恩水解 3 部分水解蛋白 成長配方奶粉 升級配方 1~3歲",
+      "name": "雀巢 能恩水解 3 部分水解蛋白 3號奶粉",
       "unit_label": "g",
       "default_qty": 800,
       "normal_low_price": 0.91,
       "normal_high_price": 0.97,
       "median_unit_price": 0.94,
-      "low_unit_price": 0.87,
-      "placeholder_price": 696
+      "low_unit_price": 0.67,
+      "placeholder_price": 536
     },
     {
       "id": "03-SNOW-002",
       "category": "奶粉",
-      "name": "雪印 TOUCH 達智 日本原裝 無蔗糖 無香料 成長配方奶粉 1~3歲",
+      "name": "雪印 TOUCH 達智 3號奶粉",
       "unit_label": "g",
       "default_qty": 830,
       "normal_low_price": 0.72,
@@ -998,14 +998,14 @@
     {
       "id": "03-SNOW-001",
       "category": "奶粉",
-      "name": "雪印 金T3 PLUS 成長營養配方 成長奶粉 1~7歲",
+      "name": "雪印 金T3 PLUS 3號奶粉",
       "unit_label": "g",
       "default_qty": 850,
       "normal_low_price": 0.95,
       "normal_high_price": 1.04,
       "median_unit_price": 1.0,
-      "low_unit_price": 0.93,
-      "placeholder_price": 790
+      "low_unit_price": 0.86,
+      "placeholder_price": 731
     },
     {
       "id": "04-SIMBA-005",
@@ -1022,7 +1022,7 @@
     {
       "id": "05-SIMBA-004",
       "category": "奶瓶餐具/哺育用品",
-      "name": "小獅王辛巴 新生適用 蘊蜜鉑金PPSU奶瓶 晨藍 270ml",
+      "name": "小獅王辛巴 蘊蜜鉑金PPSU奶瓶 270ml 晨藍",
       "unit_label": "個",
       "default_qty": 1,
       "normal_low_price": 308.27,
@@ -1032,9 +1032,21 @@
       "placeholder_price": 297
     },
     {
+      "id": "05-SIMBA-003",
+      "category": "奶瓶餐具/哺育用品",
+      "name": "小獅王辛巴 蘊蜜鉑金PPSU奶瓶 270ml 栗粉",
+      "unit_label": "個",
+      "default_qty": 1,
+      "normal_low_price": 338.75,
+      "normal_high_price": 366.07,
+      "median_unit_price": 354.14,
+      "low_unit_price": 327.43,
+      "placeholder_price": 327
+    },
+    {
       "id": "05-SIMBA-001",
       "category": "奶瓶餐具/哺育用品",
-      "name": "小獅王辛巴 蘊蜜鉑金PPSU奶瓶 270ml",
+      "name": "小獅王辛巴 蘊蜜鉑金PPSU奶瓶 270ml 波藍",
       "unit_label": "個",
       "default_qty": 1,
       "normal_low_price": 290.59,
@@ -1046,7 +1058,7 @@
     {
       "id": "05-SIMBA-002",
       "category": "奶瓶餐具/哺育用品",
-      "name": "小獅王辛巴 蘊蜜鉑金PPSU奶瓶 270ml",
+      "name": "小獅王辛巴 蘊蜜鉑金PPSU奶瓶 270ml 紫芙",
       "unit_label": "個",
       "default_qty": 1,
       "normal_low_price": 307.64,
@@ -1054,18 +1066,6 @@
       "median_unit_price": 319.12,
       "low_unit_price": 292.27,
       "placeholder_price": 292
-    },
-    {
-      "id": "05-SIMBA-003",
-      "category": "奶瓶餐具/哺育用品",
-      "name": "小獅王辛巴 蘊蜜鉑金PPSU寬口吸管把手防脹氣奶瓶 3個月以上 栗粉 270ml",
-      "unit_label": "個",
-      "default_qty": 1,
-      "normal_low_price": 338.75,
-      "normal_high_price": 366.07,
-      "median_unit_price": 354.14,
-      "low_unit_price": 327.43,
-      "placeholder_price": 327
     },
     {
       "id": "05-PIGEON-001",
@@ -1176,21 +1176,9 @@
       "placeholder_price": 376
     },
     {
-      "id": "06-CETAPHIL-002",
-      "category": "乳液護膚",
-      "name": "舒特膚 舒緩潤膚乳",
-      "unit_label": "ml",
-      "default_qty": 400,
-      "normal_low_price": 0.92,
-      "normal_high_price": 1.0,
-      "median_unit_price": 0.98,
-      "low_unit_price": 0.9,
-      "placeholder_price": 360
-    },
-    {
       "id": "06-CETAPHIL-001",
       "category": "乳液護膚",
-      "name": "舒特膚 舒緩護膚膏 屁屁膏",
+      "name": "舒特膚 屁屁膏",
       "unit_label": "G",
       "default_qty": 70,
       "normal_low_price": 2.16,
@@ -1202,7 +1190,7 @@
     {
       "id": "06-CETAPHIL-003",
       "category": "乳液護膚",
-      "name": "舒特膚Cetaphil 嬰兒舒緩潤膚乳",
+      "name": "舒特膚 舒緩潤膚乳 399ml",
       "unit_label": "ml",
       "default_qty": 399,
       "normal_low_price": 0.72,
@@ -1210,6 +1198,18 @@
       "median_unit_price": 0.74,
       "low_unit_price": 0.7,
       "placeholder_price": 279
+    },
+    {
+      "id": "06-CETAPHIL-002",
+      "category": "乳液護膚",
+      "name": "舒特膚 舒緩潤膚乳 400ml",
+      "unit_label": "ml",
+      "default_qty": 400,
+      "normal_low_price": 0.92,
+      "normal_high_price": 1.0,
+      "median_unit_price": 0.98,
+      "low_unit_price": 0.9,
+      "placeholder_price": 360
     },
     {
       "id": "07-NACNAC-001",
@@ -1352,8 +1352,8 @@
       "normal_low_price": 3.07,
       "normal_high_price": 3.38,
       "median_unit_price": 3.26,
-      "low_unit_price": 3.03,
-      "placeholder_price": 364
+      "low_unit_price": 2.83,
+      "placeholder_price": 340
     },
     {
       "id": "08-NAEIAE-002",
@@ -1388,8 +1388,8 @@
       "normal_low_price": 1.66,
       "normal_high_price": 1.76,
       "median_unit_price": 1.73,
-      "low_unit_price": 1.58,
-      "placeholder_price": 253
+      "low_unit_price": 1.55,
+      "placeholder_price": 248
     },
     {
       "id": "08-NAEIAE-001",
@@ -1406,7 +1406,7 @@
     {
       "id": "08-HANBA-001",
       "category": "寶寶零食/副食品",
-      "name": "韓國 韓爸田園日記 天然 寶寶優格餅乾 6個月以上 藍莓",
+      "name": "韓國 韓爸田園日記 寶寶優格餅乾 藍莓",
       "unit_label": "g",
       "default_qty": 16,
       "normal_low_price": 7.11,
@@ -1418,7 +1418,7 @@
     {
       "id": "08-HANBA-002",
       "category": "寶寶零食/副食品",
-      "name": "韓爸田園日記 6個月以上 無添加 手指米棒 莓果",
+      "name": "韓爸田園日記 手指米棒 莓果",
       "unit_label": "g",
       "default_qty": 20,
       "normal_low_price": 5.56,
