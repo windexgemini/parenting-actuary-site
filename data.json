@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "ga4_id": "G-NV1Q7DKJM6",
   "announcement": "",
   "links": {
@@ -35,6 +35,18 @@
     },
     {
       "badge": "🟢🟢 趕快買",
+      "category": "尿布",
+      "name": "Pampers 幫寶適 日本境內版 黏貼型尿布 5kg以下, NB, 216片",
+      "median_unit_price": 4.99,
+      "captured_unit_price": 3.84,
+      "captured_total_price": 829,
+      "unit_label": "片",
+      "save_pct": 23,
+      "platform": "酷澎官方直營",
+      "date": "12/10"
+    },
+    {
+      "badge": "🟢🟢 趕快買",
       "category": "奶粉",
       "name": "Fernleaf 豐力富 Nature+ 金護幼兒成長奶粉 1~3歲, 1.5kg, 1罐",
       "median_unit_price": 0.46,
@@ -44,18 +56,6 @@
       "save_pct": 17,
       "platform": "酷澎官方直營",
       "date": "12/09"
-    },
-    {
-      "badge": "🟢 可以買",
-      "category": "尿布",
-      "name": "Pampers 幫寶適 原廠公司貨 清新幫拉拉褲/尿布 6~11kg, M, 200片",
-      "median_unit_price": 5.5,
-      "captured_unit_price": 3.38,
-      "captured_total_price": 675,
-      "unit_label": "片",
-      "save_pct": 39,
-      "platform": "酷澎官方直營",
-      "date": "12/05"
     },
     {
       "badge": "🟢 可以買",
@@ -83,18 +83,6 @@
     }
   ],
   "diagnostic_items": [
-    {
-      "id": "01-HUGGIES-001",
-      "category": "尿布",
-      "name": "好奇 小森林嬰兒黏貼型尿布 NB",
-      "unit_label": "片",
-      "default_qty": 64,
-      "normal_low_price": 4.76,
-      "normal_high_price": 5.19,
-      "median_unit_price": 4.98,
-      "low_unit_price": 3.74,
-      "placeholder_price": 239
-    },
     {
       "id": "01-MERRIES-009",
       "category": "尿布",
@@ -716,8 +704,8 @@
       "normal_low_price": 1.19,
       "normal_high_price": 1.31,
       "median_unit_price": 1.26,
-      "low_unit_price": 1.14,
-      "placeholder_price": 912
+      "low_unit_price": 1.08,
+      "placeholder_price": 864
     },
     {
       "id": "03-WYETH-008",
