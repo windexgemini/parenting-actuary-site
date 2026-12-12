@@ -59,27 +59,27 @@
     },
     {
       "badge": "🟢🟢 趕快買",
+      "category": "尿布-拋棄式紙尿褲",
+      "name": "Pampers 幫寶適 日本境內版 褲型 極上守護巧虎晚安褲 15~28 公斤, 2XL, 120片",
+      "median_unit_price": 14.68,
+      "captured_unit_price": 11.25,
+      "captured_total_price": 1350,
+      "unit_label": "片",
+      "save_pct": 23,
+      "platform": "酷澎官方直營",
+      "date": "12/12"
+    },
+    {
+      "badge": "🟢🟢 趕快買",
       "category": "嬰幼兒食品-奶粉",
       "name": "Fernleaf 豐力富 Nature+ 金護幼兒成長奶粉 1~3歲, 1.5kg, 1罐",
       "median_unit_price": 0.46,
       "captured_unit_price": 0.38,
-      "captured_total_price": 576,
+      "captured_total_price": 568,
       "unit_label": "g",
       "save_pct": 17,
       "platform": "酷澎官方直營",
-      "date": "12/09"
-    },
-    {
-      "badge": "🟢 可以買",
-      "category": "尿布-拋棄式紙尿褲",
-      "name": "Pampers 幫寶適 原廠公司貨 極上守護 一級幫黏貼型護膚尿布/紙尿褲, 198片, 小碼 (S)",
-      "median_unit_price": 5.28,
-      "captured_unit_price": 4.49,
-      "captured_total_price": 890,
-      "unit_label": "片",
-      "save_pct": 15,
-      "platform": "酷澎官方直營",
-      "date": "12/08"
+      "date": "12/12"
     }
   ],
   "diagnostic_items": [
